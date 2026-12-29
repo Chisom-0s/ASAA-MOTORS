@@ -11,6 +11,20 @@ import {
   UNIQUE_TRANSMISSIONS,
   UNIQUE_YEARS,
 } from '@data/demo-vehicles';
+import { SITE_CONFIG } from '@data/site';
+import {
+  buildBreadcrumbSchema,
+  buildInventoryCollectionSchema,
+} from '@utils/seo';
+
+const siteBase = Astro.site?.toString().replace(/\/$/, '') ?? SITE_CONFIG.seo.canonicalBase;
+const structuredData = [
+  buildInventoryCollectionSchema(siteBase, DEMO_VEHICLES),
+  buildBreadcrumbSchema(siteBase, [
+    { name: 'Home', path: '/' },
+    { name: 'Browse Vehicles', path: '/vehicles' },
+  ]),
+];
 
 const modelsByMake: Record<string, string[]> = {};
 for (const v of DEMO_VEHICLES) {
@@ -24,7 +38,10 @@ for (const v of DEMO_VEHICLES) {
 <BaseLayout
   title="Browse Vehicles"
   description="Browse the ASAA MOTORS demonstration vehicle inventory. Filter sample SUVs, sedans, crossovers, and luxury vehicles by make, model, year, price, fuel type, and transmission."
+  ogImage="/images/veh-mercedes-sclass.jpg"
+  ogImageAlt="ASAA MOTORS curated demonstration vehicle inventory"
   activePath="/vehicles"
+  structuredData={structuredData}
 >
   <!-- Editorial Page Header -->
   <section class="relative overflow-hidden border-b border-gold/20 bg-navy text-ivory">

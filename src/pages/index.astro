@@ -9,12 +9,30 @@ import WhyChooseUs from '@components/WhyChooseUs.astro';
 import DemoTestimonials from '@components/DemoTestimonials.astro';
 import FaqSection from '@components/FaqSection.astro';
 import ContactSection from '@components/ContactSection.astro';
+import { SITE_CONFIG } from '@data/site';
+import { FAQ_ITEMS } from '@data/site-content';
+import {
+  buildAutoDealerSchema,
+  buildFaqSchema,
+  buildWebSiteSchema,
+} from '@utils/seo';
+
+const siteBase = Astro.site?.toString().replace(/\/$/, '') ?? SITE_CONFIG.seo.canonicalBase;
+
+const structuredData = [
+  buildAutoDealerSchema(siteBase),
+  buildWebSiteSchema(siteBase),
+  buildFaqSchema(FAQ_ITEMS),
+];
 ---
 
 <BaseLayout
   showSplash={true}
   ogImage="/images/hero-coupe.jpg"
+  ogImageAlt="ASAA MOTORS flagship twilight grand touring coupe"
   description="Explore the ASAA MOTORS digital showroom demonstration. Driven by trust. Defined by excellence."
+  activePath="/"
+  structuredData={structuredData}
 >
   <HeroSection />
   <VehicleDiscovery />

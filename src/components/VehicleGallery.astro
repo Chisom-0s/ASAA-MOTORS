@@ -30,6 +30,7 @@ const hasMultiple = images.length > 1;
                   height={image.height}
                   loading={idx === 0 ? 'eager' : 'lazy'}
                   decoding={idx === 0 ? 'sync' : 'async'}
+                  fetchpriority={idx === 0 ? 'high' : undefined}
                   class="h-full w-full cursor-zoom-in object-cover"
                   data-gallery-open={String(idx)}
                 />

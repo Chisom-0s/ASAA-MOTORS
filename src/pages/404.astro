@@ -1,0 +1,37 @@
+---
+import { ArrowLeft, ArrowRight } from '@lucide/astro';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import BrandLogo from '@components/BrandLogo.astro';
+---
+
+<BaseLayout
+  title="Page Not Found"
+  description="The requested page could not be found in the ASAA MOTORS digital showroom."
+  noIndex={true}
+>
+  <section class="flex min-h-[68svh] items-center bg-navy py-20 text-ivory">
+    <div class="asaa-container text-center">
+      <div class="mx-auto max-w-xl">
+        <BrandLogo variant="emblem" theme="dark" class="mx-auto h-20 w-auto opacity-90" />
+        <p class="asaa-eyebrow mt-6 text-gold">404 · Route Not Found</p>
+        <h1 class="mt-4 font-display text-[length:var(--text-display-md)] text-ivory">
+          This page is no longer in the showroom.
+        </h1>
+        <p class="mt-4 text-sm leading-relaxed text-ivory/74">
+          The link you followed may have moved or the demonstration vehicle URL may have
+          changed. Return to the homepage or browse the current inventory below.
+        </p>
+        <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+          <a href="/" class="btn-secondary-dark">
+            <ArrowLeft class="h-4 w-4" aria-hidden="true" />
+            Return Home
+          </a>
+          <a href="/vehicles" class="btn-primary">
+            Browse Vehicles
+            <ArrowRight class="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

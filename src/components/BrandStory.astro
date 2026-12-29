@@ -16,6 +16,7 @@ import { VEHICLE_CATEGORIES } from '@data/site-content';
             width="1600"
             height="900"
             loading="lazy"
+            decoding="async"
             class="aspect-[16/10] w-full object-cover"
           />
         </div>
@@ -54,10 +55,13 @@ import { VEHICLE_CATEGORIES } from '@data/site-content';
           will be added here upon confirmation from the business owner.
         </p>
 
-        <div class="mt-8">
-          <a href="#contact" class="btn-secondary-light">
-            Speak With the Team
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href="/about" class="btn-secondary-light">
+            About ASAA MOTORS
             <ArrowRight class="h-4 w-4" aria-hidden="true" />
+          </a>
+          <a href="/contact" class="inline-flex items-center px-2 py-2 font-mono text-xs font-medium tracking-[0.14em] text-navy uppercase underline-offset-4 transition-colors hover:text-gold-ink hover:underline">
+            Speak With the Team
           </a>
         </div>
       </div>

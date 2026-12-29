@@ -122,31 +122,31 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Are the vehicles displayed on this site currently available for purchase?',
     answer:
-      'This website is currently a client-facing frontend demonstration showcasing sample vehicles, layouts, and enquiry workflows. Live availability, pricing, and vehicle details will be supplied by ASAA MOTORS upon launch.',
+      'This website is currently a client-facing frontend demonstration showcasing sample vehicles, layouts, and enquiry workflows. Live stock availability, final pricing, and exact vehicle listings will be supplied by ASAA MOTORS upon launch.',
   },
   {
-    question: 'How can I confirm specifications or arrange a vehicle inspection?',
+    question: 'Can I arrange a physical inspection before making a decision?',
     answer:
-      'Each vehicle listing includes an enquiry action that prepares a prefilled message with the vehicle name, year, and reference. Once the dealership’s verified WhatsApp number and showroom address are configured, you can contact the team directly to confirm specifications and inspection scheduling.',
+      'Yes—the showroom workflow is designed so prospective buyers can enquire about a specific vehicle and schedule an in-person inspection directly with ASAA MOTORS once verified showroom hours and location details are published.',
   },
   {
-    question: 'Are vehicle specifications listed transparently?',
+    question: 'How are vehicle specifications presented?',
     answer:
-      'Every listing format prioritizes clear technical specs—including year, condition, transmission, mileage where available, fuel type, engine capacity, and colour details—so buyers have essential context upfront.',
+      'Every listing format prioritizes clear technical data—including model year, condition, mileage where available, transmission, fuel type, engine capacity, body style, drivetrain, and exterior/interior colour details—so buyers can compare vehicles with clarity.',
   },
   {
-    question: 'How does the enquiry and purchase process work?',
+    question: 'How do vehicle enquiries work?',
     answer:
-      'Simply browse or filter the inventory, open the listing you are interested in, and send an enquiry. A representative from ASAA MOTORS will follow up to discuss availability, viewing arrangements, and exact purchase terms.',
+      'Each vehicle detail page generates a structured WhatsApp enquiry message containing the ASAA MOTORS brand reference, vehicle make, model, year, advertised demonstration price, and page link—making it simple to request current status and next steps.',
+  },
+  {
+    question: 'What is the purchase process once I choose a vehicle?',
+    answer:
+      'Browse the inventory, open the vehicle you are interested in, and send an enquiry to the dealership team. A representative from ASAA MOTORS will confirm current availability, arrange viewing or inspection, and walk you through the dealership’s official purchase terms.',
   },
   {
     question: 'How do I contact ASAA MOTORS directly?',
     answer:
-      'Official phone, WhatsApp, email, showroom address, and opening hours are currently displayed as placeholders pending confirmation from the business owner. They can be updated centrally in the site configuration before launch.',
-  },
-  {
-    question: 'Can this digital showroom grow with live inventory management later?',
-    answer:
-      'Yes. Although Phase 1–2 operates as a fast, frontend-only demonstration using structured local data, the architecture is organized so a production database, CMS, and inventory management backend can be integrated cleanly in a future phase.',
+      'Official phone, WhatsApp number, email address, showroom location, business hours, and social channels are currently marked as placeholders pending confirmation from the business owner. Visit the Contact page to preview the enquiry flow or see which details are ready for final configuration.',
   },
 ];

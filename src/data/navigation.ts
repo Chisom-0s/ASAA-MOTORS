@@ -1,7 +1,7 @@
 /**
  * ASAA MOTORS — Navigation Structure
- * Root-relative links ensure seamless navigation across `/`, `/vehicles`,
- * and `/vehicles/[slug]`. Dedicated `/about` and `/contact` pages ship in Phase 4.
+ * Complete multi-page showroom navigation across `/`, `/vehicles`,
+ * `/vehicles/[slug]`, `/about`, and `/contact`.
  */
 
 export interface NavItem {
@@ -13,8 +13,8 @@ export interface NavItem {
 export const PRIMARY_NAV: NavItem[] = [
   { label: 'Home', href: '/' },
   { label: 'Browse Vehicles', href: '/vehicles', matchPrefix: '/vehicles' },
-  { label: 'About Us', href: '/#brand-story' },
-  { label: 'Contact', href: '/#contact' },
+  { label: 'About Us', href: '/about', matchPrefix: '/about' },
+  { label: 'Contact', href: '/contact', matchPrefix: '/contact' },
 ];
 
 export const FOOTER_QUICK_LINKS: NavItem[] = [
@@ -22,5 +22,5 @@ export const FOOTER_QUICK_LINKS: NavItem[] = [
   { label: 'Featured Vehicles', href: '/#featured-vehicles' },
   { label: 'Latest Arrivals', href: '/#latest-arrivals' },
   { label: 'Why ASAA MOTORS', href: '/#why-asaa' },
-  { label: 'FAQs', href: '/#faq' },
+  { label: 'FAQs', href: '/contact#faq' },
 ];

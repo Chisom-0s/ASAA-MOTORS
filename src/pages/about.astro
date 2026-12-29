@@ -1,0 +1,229 @@
+---
+import { ArrowRight, FilePenLine, Info } from '@lucide/astro';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import BrandLogo from '@components/BrandLogo.astro';
+import WhyChooseUs from '@components/WhyChooseUs.astro';
+import { SITE_CONFIG } from '@data/site';
+import { buildAutoDealerSchema, buildBreadcrumbSchema } from '@utils/seo';
+
+const siteBase = Astro.site?.toString().replace(/\/$/, '') ?? SITE_CONFIG.seo.canonicalBase;
+
+const structuredData = [
+  buildAutoDealerSchema(siteBase),
+  buildBreadcrumbSchema(siteBase, [
+    { name: 'Home', path: '/' },
+    { name: 'About Us', path: '/about' },
+  ]),
+];
+
+const ownerPlaceholders = [
+  {
+    code: 'SLOT 01',
+    title: 'Company Background & Heritage',
+    status: 'Pending Owner Confirmation',
+    detail:
+      'Reserved for the verified story of ASAA MOTORS—including founding background, leadership vision, and dealership milestones once confirmed by the business owner.',
+  },
+  {
+    code: 'SLOT 02',
+    title: 'Leadership & Advisory Team',
+    status: 'Pending Owner Confirmation',
+    detail:
+      'Reserved for verified profiles of the dealership’s sales specialists, vehicle inspectors, and customer service leads. No placeholder team members have been invented.',
+  },
+  {
+    code: 'SLOT 03',
+    title: 'Showroom Facilities & Location',
+    status: 'Pending Owner Confirmation',
+    detail:
+      'Reserved for confirmed showroom photography, physical address, directions, and visitor parking details once finalized.',
+  },
+  {
+    code: 'SLOT 04',
+    title: 'Confirmed Services & Policies',
+    status: 'Pending Owner Confirmation',
+    detail:
+      'Reserved for verified dealership offerings—such as inspection procedures, documentation support, or after-sales options—only once explicitly approved by management.',
+  },
+];
+---
+
+<BaseLayout
+  title="About Us"
+  description="Learn about ASAA MOTORS — Driven by Trust. Defined by Excellence. Our approach to automotive presentation, transparency, and customer-focused service."
+  ogImage="/images/editorial-showroom.jpg"
+  ogImageAlt="ASAA MOTORS digital showroom architectural concept interior"
+  activePath="/about"
+  structuredData={structuredData}
+>
+  <!-- Editorial Page Masthead -->
+  <section class="relative overflow-hidden border-b border-gold/20 bg-navy text-ivory">
+    <div
+      class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_80%_25%,rgba(212,175,55,0.14),transparent_58%)]"
+      aria-hidden="true"
+    ></div>
+    <div class="asaa-container relative py-16 sm:py-22">
+      <nav aria-label="Breadcrumb" class="mb-6 font-mono text-[0.68rem] tracking-[0.16em] text-ivory/60 uppercase">
+        <a href="/" class="transition-colors hover:text-gold">Home</a>
+        <span class="mx-2 text-ivory/35">/</span>
+        <span class="text-gold">About Us</span>
+      </nav>
+
+      <div class="grid items-center gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <div class="flex items-center gap-3">
+            <span class="asaa-rule-gold" aria-hidden="true"></span>
+            <p class="asaa-eyebrow text-gold">{SITE_CONFIG.brand.tagline}</p>
+          </div>
+          <h1 class="mt-5 font-display text-[length:var(--text-display-lg)] leading-[1.08] text-ivory">
+            Elevating how drivers discover quality vehicles.
+          </h1>
+          <p class="mt-6 max-w-xl text-base leading-relaxed text-ivory/78 sm:text-[1.05rem]">
+            ASAA MOTORS is positioned around a clear standard: presenting carefully chosen
+            vehicles with visual restraint, transparent specifications, and calm,
+            respectful customer guidance.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="border border-ivory/14 bg-navy-deep/88 p-8 sm:p-10">
+            <BrandLogo
+              variant="stacked"
+              theme="dark"
+              eager={true}
+              class="mx-auto h-auto w-full max-w-[340px]"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand Philosophy & Architectural Concept -->
+  <section class="asaa-section border-b border-hairline bg-ivory">
+    <div class="asaa-container">
+      <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-6">
+          <div class="overflow-hidden border border-hairline bg-navy-deep">
+            <img
+              src="/images/editorial-showroom.jpg"
+              alt="Concept architectural interior of a minimalist luxury automotive gallery with midnight navy walls and warm brass accents"
+              width="1408"
+              height="792"
+              loading="lazy"
+              decoding="async"
+              class="aspect-[16/10] w-full object-cover"
+            />
+          </div>
+          <p class="mt-3 font-mono text-[0.66rem] tracking-[0.12em] text-muted uppercase">
+            Illustrative Showroom Concept · Replace with Verified Dealership Photography
+          </p>
+        </div>
+
+        <div class="lg:col-span-6">
+          <p class="asaa-eyebrow text-gold-ink">Brand Positioning</p>
+          <h2 class="mt-4 text-[length:var(--text-display-md)] leading-[1.14] text-navy">
+            Driven by Trust.<br />Defined by Excellence.
+          </h2>
+          <p class="mt-6 text-base leading-relaxed text-slate">
+            Purchasing a vehicle is a considered decision. Buyers deserve clear photography,
+            unambiguous specifications, and direct access to a responsive dealership team—free
+            from cluttered classifieds or overstated claims.
+          </p>
+          <p class="mt-4 text-base leading-relaxed text-slate">
+            Every detail of this digital showroom reflects that ethos: structured filtering
+            that respects your time, dedicated vehicle specification sheets, and direct
+            enquiry tools built to make your next step effortless.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a href="/vehicles" class="btn-primary">
+              Browse Vehicles
+              <ArrowRight class="h-4 w-4" aria-hidden="true" />
+            </a>
+            <a href="/contact" class="btn-secondary-light">
+              Contact Dealership
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Brand Trust Pillars -->
+  <WhyChooseUs />
+
+  <!-- Editable Business Information Placeholders (Honest & Unfabricated) -->
+  <section class="asaa-section border-b border-hairline bg-ivory">
+    <div class="asaa-container">
+      <div class="flex flex-col justify-between gap-6 border-b border-hairline pb-8 lg:flex-row lg:items-end">
+        <div class="max-w-2xl">
+          <div class="flex items-center gap-3">
+            <span class="asaa-rule-gold" aria-hidden="true"></span>
+            <p class="asaa-eyebrow text-gold-ink">Content Ready for Owner Input</p>
+          </div>
+          <h2 class="mt-4 text-[length:var(--text-display-md)] text-navy">
+            Dealership Profile Placeholders
+          </h2>
+        </div>
+        <div class="inline-flex items-center gap-2.5 border border-gold-ink/35 bg-gold/10 px-4 py-2.5 font-mono text-[0.66rem] tracking-[0.14em] text-navy uppercase">
+          <Info class="h-4 w-4 shrink-0 text-gold-ink" aria-hidden="true" />
+          No Fabricated History or Credentials
+        </div>
+      </div>
+
+      <p class="mt-6 max-w-3xl text-sm leading-relaxed text-slate">
+        To preserve integrity during this demonstration phase, no founding year, company
+        history, team names, awards, or unconfirmed certifications have been invented. The
+        editable content slots below illustrate where verified business details will appear
+        upon owner confirmation.
+      </p>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        {
+          ownerPlaceholders.map((slot) => (
+            <article class="flex flex-col justify-between border border-hairline bg-alabaster p-7 sm:p-8">
+              <div>
+                <div class="flex items-center justify-between gap-4">
+                  <span class="font-mono text-[0.66rem] tracking-[0.16em] text-gold-ink uppercase">
+                    {slot.code}
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 border border-hairline bg-ivory px-2.5 py-0.5 font-mono text-[0.6rem] tracking-[0.12em] text-muted uppercase">
+                    <FilePenLine class="h-3 w-3" aria-hidden="true" />
+                    {slot.status}
+                  </span>
+                </div>
+                <h3 class="mt-4 font-display text-2xl text-navy">{slot.title}</h3>
+                <p class="mt-3 text-sm leading-relaxed text-slate">{slot.detail}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing Showroom CTA -->
+  <section class="bg-navy py-16 text-ivory sm:py-20">
+    <div class="asaa-container flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+      <div class="max-w-2xl">
+        <p class="asaa-eyebrow text-gold">Explore the Collection</p>
+        <h2 class="mt-3 font-display text-[length:var(--text-display-md)] text-ivory">
+          Experience the digital showroom firsthand.
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-ivory/75">
+          Filter sample SUVs, sedans, crossovers, and luxury vehicles, or preview the
+          structured WhatsApp enquiry workflow on our contact page.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-4">
+        <a href="/vehicles" class="btn-primary">
+          Explore Vehicles
+          <ArrowRight class="h-4 w-4" aria-hidden="true" />
+        </a>
+        <a href="/contact" class="btn-secondary-dark">
+          Contact Us
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

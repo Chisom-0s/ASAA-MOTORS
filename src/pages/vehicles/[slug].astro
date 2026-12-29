@@ -7,6 +7,7 @@ import { DEMO_VEHICLES } from '@data/demo-vehicles';
 import { SITE_CONFIG } from '@data/site';
 import type { Vehicle } from '@data/vehicles';
 import { formatCurrency, formatMileage } from '@utils/format';
+import { buildBreadcrumbSchema, buildVehicleSchema } from '@utils/seo';
 import { buildVehicleEnquiryMessage, getWhatsAppLink } from '@utils/whatsapp';
 
 export function getStaticPaths() {
@@ -35,6 +36,15 @@ const waMessage = buildVehicleEnquiryMessage({
   pageUrl,
 });
 const wa = getWhatsAppLink(waMessage);
+
+const structuredData = [
+  buildVehicleSchema(siteBase, vehicle),
+  buildBreadcrumbSchema(siteBase, [
+    { name: 'Home', path: '/' },
+    { name: 'Browse Vehicles', path: '/vehicles' },
+    { name: title, path: `/vehicles/${vehicle.slug}` },
+  ]),
+];
 
 // Related vehicles: prioritize same body type or same make, then nearest price
 const relatedVehicles = DEMO_VEHICLES.filter((v) => v.id !== vehicle.id)
@@ -70,8 +80,10 @@ const specRows = [
   title={title}
   description={`${title} demonstration listing at ASAA MOTORS. ${vehicle.summary}`}
   ogImage={vehicle.images[0].src}
+  ogImageAlt={vehicle.images[0].alt}
   ogType="product"
   activePath="/vehicles"
+  structuredData={structuredData}
 >
   <!-- Breadcrumb Bar -->
   <div class="border-b border-hairline bg-alabaster">
@@ -177,7 +189,7 @@ const specRows = [
                 )
               }
 
-              <a href="/#contact" class="btn-secondary-light w-full justify-center">
+              <a href="/contact" class="btn-secondary-light w-full justify-center">
                 View Contact Details
               </a>
 
