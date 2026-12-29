@@ -1,0 +1,55 @@
+---
+/**
+ * ASAA MOTORS — Reusable Brand Logo Component
+ *
+ * Renders official logo variants from `/public/icons/` so final supplied
+ * vector artwork can be swapped in directly without refactoring templates.
+ */
+
+export interface Props {
+  variant?: 'horizontal' | 'emblem' | 'stacked';
+  theme?: 'dark' | 'light';
+  width?: number;
+  height?: number;
+  class?: string;
+  alt?: string;
+  eager?: boolean;
+}
+
+const {
+  variant = 'horizontal',
+  theme = 'dark',
+  class: className = '',
+  alt = 'ASAA MOTORS',
+  eager = false,
+} = Astro.props;
+
+const assetMap = {
+  horizontal: {
+    dark: { src: '/icons/asaa-logo-dark.svg', w: 600, h: 96 },
+    light: { src: '/icons/asaa-logo-light.svg', w: 600, h: 96 },
+  },
+  emblem: {
+    dark: { src: '/icons/asaa-emblem-dark.svg', w: 280, h: 180 },
+    light: { src: '/icons/asaa-emblem-light.svg', w: 280, h: 180 },
+  },
+  stacked: {
+    dark: { src: '/icons/asaa-lockup-dark.svg', w: 540, h: 270 },
+    light: { src: '/icons/asaa-logo-light.svg', w: 600, h: 96 },
+  },
+} as const;
+
+const chosen = assetMap[variant][theme];
+const width = Astro.props.width ?? chosen.w;
+const height = Astro.props.height ?? chosen.h;
+---
+
+<img
+  src={chosen.src}
+  alt={alt}
+  width={width}
+  height={height}
+  loading={eager ? 'eager' : 'lazy'}
+  decoding={eager ? 'sync' : 'async'}
+  class:list={['select-none object-contain', className]}
+/>

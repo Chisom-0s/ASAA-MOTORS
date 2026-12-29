@@ -1,0 +1,495 @@
+---
+import { ArrowRight, Check, Layers, Shield, Smartphone, Sparkles } from '@lucide/astro';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import BrandLogo from '@components/BrandLogo.astro';
+import { SITE_CONFIG } from '@data/site';
+
+const brandPalette = [
+  {
+    name: 'Midnight Navy',
+    token: '--color-navy',
+    hex: '#0B1F44',
+    role: 'Primary brand colour, header, dark editorial bands',
+    textClass: 'text-ivory',
+    bgClass: 'bg-navy',
+    borderClass: 'border-navy',
+  },
+  {
+    name: 'Royal Gold',
+    token: '--color-gold',
+    hex: '#D4AF37',
+    role: 'Strategic brand accent, key actions, hairline rules',
+    textClass: 'text-navy-deep',
+    bgClass: 'bg-gold',
+    borderClass: 'border-gold',
+  },
+  {
+    name: 'Ivory White',
+    token: '--color-ivory',
+    hex: '#F8F9FA',
+    role: 'Primary light surface, showroom canvas, negative space',
+    textClass: 'text-charcoal',
+    bgClass: 'bg-ivory',
+    borderClass: 'border-hairline',
+  },
+  {
+    name: 'Charcoal Black',
+    token: '--color-charcoal',
+    hex: '#1A1A1A',
+    role: 'Primary body typography, high-contrast dark surfaces',
+    textClass: 'text-ivory',
+    bgClass: 'bg-charcoal',
+    borderClass: 'border-charcoal',
+  },
+];
+
+const supportingTokens = [
+  { name: 'Navy Deep', hex: '#07142D', role: 'Footer & deep contrast surfaces', bgClass: 'bg-navy-deep', textClass: 'text-ivory' },
+  { name: 'Gold Ink', hex: '#8A6B14', role: 'AA-compliant gold accent on ivory', bgClass: 'bg-gold-ink', textClass: 'text-ivory' },
+  { name: 'Slate', hex: '#4A5160', role: 'Secondary editorial copy', bgClass: 'bg-slate', textClass: 'text-ivory' },
+  { name: 'Hairline', hex: '#DDE1E7', role: 'Subtle borders & table dividers', bgClass: 'bg-hairline', textClass: 'text-charcoal' },
+];
+
+const breakpoints = [
+  { key: 'sm', size: '640px', rem: '40rem', context: 'Standard mobile landscape' },
+  { key: 'md', size: '768px', rem: '48rem', context: 'Tablet portrait' },
+  { key: 'lg', size: '1024px', rem: '64rem', context: 'Laptop & desktop navigation switch' },
+  { key: 'xl', size: '1280px', rem: '80rem', context: 'Desktop showroom grid' },
+  { key: '2xl', size: '1440px', rem: '90rem', context: 'Wide editorial display' },
+];
+
+const phases = [
+  { phase: '01', title: 'Foundation & Brand System', status: 'Current · Ready for Review', active: true },
+  { phase: '02', title: 'Premium Homepage & Brand Experience', status: 'Awaiting Approval', active: false },
+  { phase: '03', title: 'Vehicle Inventory & Detail Experience', status: 'Pending', active: false },
+  { phase: '04', title: 'Business Info, Interactions & SEO', status: 'Pending', active: false },
+  { phase: '05', title: 'Final Polish, QA & Cloudflare Deployment', status: 'Pending', active: false },
+];
+---
+
+<BaseLayout
+  title="Phase 1 — Brand System & Foundation"
+  description="ASAA MOTORS design system, brand identity tokens, typography scale, reusable SVG logo assets, and responsive architecture foundation."
+>
+  <!-- Overview Masthead (Compact Editorial Band — NOT the Phase 2 Hero) -->
+  <section id="overview" class="relative overflow-hidden bg-navy text-ivory">
+    <div
+      class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_75%_25%,rgba(212,175,55,0.12),transparent_55%)]"
+      aria-hidden="true"
+    ></div>
+    <div class="asaa-container relative py-16 lg:py-22">
+      <div class="grid items-center gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <div class="flex items-center gap-3">
+            <span class="asaa-rule-gold" aria-hidden="true"></span>
+            <p class="asaa-eyebrow text-gold">Phase 01 · Design System &amp; Foundation</p>
+          </div>
+          <h1 class="mt-6 text-[length:var(--text-display-lg)] tracking-[-0.015em] text-ivory">
+            {SITE_CONFIG.brand.name}
+          </h1>
+          <p class="mt-4 font-mono text-xs tracking-[0.2em] text-ivory/75 uppercase">
+            {SITE_CONFIG.brand.tagline}
+          </p>
+          <p class="mt-6 max-w-xl text-base leading-relaxed text-ivory/75">
+            Technical foundation and visual identity specification for the ASAA MOTORS
+            frontend demonstration. Colour tokens, typography hierarchy, reusable vector
+            logo assets, SEO defaults, and responsive layout primitives are configured and
+            ready for Phase 2 approval.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a href="#logo-system" class="btn-primary">
+              Inspect Brand Assets
+              <ArrowRight class="h-4 w-4" aria-hidden="true" />
+            </a>
+            <a href="#colour-system" class="btn-secondary-dark">
+              View Design Tokens
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="border border-ivory/14 bg-navy-deep/85 p-8 sm:p-10">
+            <BrandLogo
+              variant="stacked"
+              theme="dark"
+              eager={true}
+              class="mx-auto h-auto w-full max-w-[380px]"
+            />
+            <div class="asaa-divider-dark mt-6"></div>
+            <div class="mt-5 flex items-center justify-between text-xs">
+              <span class="font-mono tracking-[0.14em] text-gold uppercase">
+                SVG Interpretation
+              </span>
+              <span class="text-ivory/55">Swappable master asset</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Logo Asset System -->
+  <section id="logo-system" class="asaa-section border-b border-hairline bg-alabaster">
+    <div class="asaa-container">
+      <div class="max-w-2xl">
+        <p class="asaa-eyebrow text-gold-ink">01 · Identity Assets</p>
+        <h2 class="mt-3 text-[length:var(--text-display-md)] text-navy">
+          Reusable Logo System
+        </h2>
+        <p class="mt-4 text-base text-slate">
+          Original scalable SVG artwork inspired by the approved ASAA apex, highway ribbon,
+          and coupe silhouette concept. Stored in <code class="font-mono text-sm text-navy">public/icons/</code>
+          so final client vector files can replace them without template refactoring.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-6 md:grid-cols-2">
+        <!-- Horizontal Dark -->
+        <article class="flex flex-col border border-navy/15 bg-navy p-8 sm:p-10">
+          <div class="flex min-h-[120px] flex-1 items-center justify-center">
+            <BrandLogo variant="horizontal" theme="dark" class="h-14 w-auto sm:h-16" />
+          </div>
+          <div class="asaa-divider-dark mt-6"></div>
+          <div class="mt-4 flex items-center justify-between gap-4">
+            <span class="font-mono text-[0.7rem] tracking-[0.14em] text-ivory/75 uppercase">
+              Horizontal · Dark Surface
+            </span>
+            <code class="font-mono text-[0.7rem] text-gold">asaa-logo-dark.svg</code>
+          </div>
+        </article>
+
+        <!-- Horizontal Light -->
+        <article class="flex flex-col border border-hairline bg-ivory p-8 sm:p-10">
+          <div class="flex min-h-[120px] flex-1 items-center justify-center">
+            <BrandLogo variant="horizontal" theme="light" class="h-14 w-auto sm:h-16" />
+          </div>
+          <div class="asaa-divider mt-6"></div>
+          <div class="mt-4 flex items-center justify-between gap-4">
+            <span class="font-mono text-[0.7rem] tracking-[0.14em] text-slate uppercase">
+              Horizontal · Light Surface
+            </span>
+            <code class="font-mono text-[0.7rem] text-gold-ink">asaa-logo-light.svg</code>
+          </div>
+        </article>
+
+        <!-- Standalone Emblem Dark -->
+        <article class="flex flex-col border border-charcoal bg-charcoal p-8 sm:p-10">
+          <div class="flex min-h-[160px] flex-1 items-center justify-center">
+            <BrandLogo variant="emblem" theme="dark" class="h-32 w-auto" />
+          </div>
+          <div class="asaa-divider-dark mt-6"></div>
+          <div class="mt-4 flex items-center justify-between gap-4">
+            <span class="font-mono text-[0.7rem] tracking-[0.14em] text-ivory/75 uppercase">
+              Standalone Emblem · Dark
+            </span>
+            <code class="font-mono text-[0.7rem] text-gold">asaa-emblem-dark.svg</code>
+          </div>
+        </article>
+
+        <!-- Standalone Emblem Light + Favicon -->
+        <article class="flex flex-col border border-hairline bg-ivory p-8 sm:p-10">
+          <div class="flex min-h-[160px] flex-1 flex-wrap items-center justify-around gap-8">
+            <BrandLogo variant="emblem" theme="light" class="h-32 w-auto" />
+            <div class="flex flex-col items-center gap-3 border-l border-hairline pl-8">
+              <div class="flex items-end gap-3">
+                <img src="/icons/favicon.svg" alt="ASAA favicon 64px" width="64" height="64" class="h-14 w-14" />
+                <img src="/icons/favicon.svg" alt="ASAA favicon 32px" width="32" height="32" class="h-8 w-8" />
+                <img src="/icons/favicon.svg" alt="ASAA favicon 16px" width="16" height="16" class="h-4 w-4" />
+              </div>
+              <span class="font-mono text-[0.65rem] tracking-[0.14em] text-muted uppercase">
+                Favicon · 56 / 32 / 16px
+              </span>
+            </div>
+          </div>
+          <div class="asaa-divider mt-6"></div>
+          <div class="mt-4 flex items-center justify-between gap-4">
+            <span class="font-mono text-[0.7rem] tracking-[0.14em] text-slate uppercase">
+              Standalone Emblem · Light &amp; Icon
+            </span>
+            <code class="font-mono text-[0.7rem] text-gold-ink">asaa-emblem-light.svg</code>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Official Colour Palette -->
+  <section id="colour-system" class="asaa-section border-b border-hairline bg-ivory">
+    <div class="asaa-container">
+      <div class="max-w-2xl">
+        <p class="asaa-eyebrow text-gold-ink">02 · Colour Architecture</p>
+        <h2 class="mt-3 text-[length:var(--text-display-md)] text-navy">
+          Official Brand Palette
+        </h2>
+        <p class="mt-4 text-base text-slate">
+          Four core brand tones anchor the entire showroom. Royal Gold is applied with
+          restraint to direct attention rather than overwhelm light or dark compositions.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          brandPalette.map((swatch) => (
+            <article class="flex flex-col overflow-hidden border border-hairline bg-alabaster">
+              <div class:list={['flex h-40 flex-col justify-between border-b p-5', swatch.bgClass, swatch.textClass, swatch.borderClass]}>
+                <span class="font-mono text-[0.68rem] tracking-[0.16em] uppercase opacity-80">
+                  {swatch.token}
+                </span>
+                <span class="font-mono text-lg font-medium tracking-[0.06em]">
+                  {swatch.hex}
+                </span>
+              </div>
+              <div class="flex flex-1 flex-col p-5">
+                <h3 class="font-sans text-base font-bold text-navy">{swatch.name}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate">{swatch.role}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          supportingTokens.map((token) => (
+            <div class="flex items-center gap-4 border border-hairline bg-alabaster p-4">
+              <div class:list={['h-12 w-12 shrink-0 border border-black/8', token.bgClass]} aria-hidden="true"></div>
+              <div class="min-w-0">
+                <p class="truncate text-sm font-semibold text-charcoal">{token.name}</p>
+                <p class="font-mono text-xs text-muted">{token.hex}</p>
+                <p class="mt-0.5 text-xs text-slate">{token.role}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Typography Scale -->
+  <section id="typography" class="asaa-section border-b border-hairline bg-alabaster">
+    <div class="asaa-container">
+      <div class="max-w-2xl">
+        <p class="asaa-eyebrow text-gold-ink">03 · Typography System</p>
+        <h2 class="mt-3 text-[length:var(--text-display-md)] text-navy">
+          Editorial Type Hierarchy
+        </h2>
+        <p class="mt-4 text-base text-slate">
+          Three purposeful families loaded via Google Fonts: <strong class="font-semibold text-charcoal">DM Serif Display</strong>
+          for flagship editorial headlines, <strong class="font-semibold text-charcoal">Manrope</strong> for clean interface clarity,
+          and <strong class="font-semibold text-charcoal">JetBrains Mono</strong> for vehicle specifications and technical accents.
+        </p>
+      </div>
+
+      <div class="mt-12 divide-y divide-hairline border-y border-hairline">
+        <div class="grid items-baseline gap-4 py-8 lg:grid-cols-12">
+          <div class="lg:col-span-3">
+            <p class="spec-label">Display · DM Serif Display</p>
+            <p class="mt-1 font-mono text-xs text-slate">clamp(2.75rem, 5.4vw, 4.75rem)</p>
+          </div>
+          <div class="lg:col-span-9">
+            <p class="font-display text-[length:var(--text-display-xl)] leading-[1.06] text-navy">
+              Crafted for presence.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid items-baseline gap-4 py-8 lg:grid-cols-12">
+          <div class="lg:col-span-3">
+            <p class="spec-label">Section Heading · DM Serif Display</p>
+            <p class="mt-1 font-mono text-xs text-slate">clamp(1.7rem, 2.8vw, 2.5rem)</p>
+          </div>
+          <div class="lg:col-span-9">
+            <p class="font-display text-[length:var(--text-display-md)] leading-[1.15] text-charcoal">
+              Driven by trust. Defined by excellence.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid items-baseline gap-4 py-8 lg:grid-cols-12">
+          <div class="lg:col-span-3">
+            <p class="spec-label">Body Copy · Manrope 400 / 600</p>
+            <p class="mt-1 font-mono text-xs text-slate">1rem / 1.65 line-height</p>
+          </div>
+          <div class="max-w-2xl lg:col-span-9">
+            <p class="font-sans text-base leading-relaxed text-slate">
+              Every listing layout prioritizes photography, verifiable specifications, and
+              calm visual hierarchy—giving prospective buyers immediate confidence without
+              marketplace clutter.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid items-baseline gap-4 py-8 lg:grid-cols-12">
+          <div class="lg:col-span-3">
+            <p class="spec-label">Technical Accent · JetBrains Mono</p>
+            <p class="mt-1 font-mono text-xs text-slate">0.72rem · 0.16em tracking</p>
+          </div>
+          <div class="flex flex-wrap gap-x-10 gap-y-4 lg:col-span-9">
+            <div>
+              <p class="spec-label">Transmission</p>
+              <p class="spec-value mt-1">8-Speed Automatic</p>
+            </div>
+            <div>
+              <p class="spec-label">Powertrain</p>
+              <p class="spec-value mt-1">3.0L Inline-6 Hybrid</p>
+            </div>
+            <div>
+              <p class="spec-label">Label Format</p>
+              <p class="mt-1 font-mono text-sm text-gold-ink">DEMO-SPEC · READY</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Primitives & Responsive Grid -->
+  <section id="primitives" class="asaa-section bg-ivory">
+    <div class="asaa-container">
+      <div class="grid gap-14 lg:grid-cols-12">
+        <!-- Left: Buttons & Inputs -->
+        <div class="lg:col-span-6">
+          <p class="asaa-eyebrow text-gold-ink">04 · Interface Primitives</p>
+          <h2 class="mt-3 text-[length:var(--text-display-sm)] text-navy">
+            Buttons &amp; Control Baseline
+          </h2>
+
+          <div class="mt-8 space-y-6">
+            <div class="border border-hairline bg-alabaster p-6">
+              <p class="spec-label mb-4">Light Surface Actions</p>
+              <div class="flex flex-wrap items-center gap-4">
+                <a href="#primitives" class="btn-primary">Primary Action</a>
+                <a href="#primitives" class="btn-secondary-light">Secondary Outline</a>
+              </div>
+            </div>
+
+            <div class="border border-navy bg-navy p-6">
+              <p class="font-mono text-[0.6875rem] tracking-[0.14em] text-ivory/60 uppercase mb-4">
+                Dark Surface Actions
+              </p>
+              <div class="flex flex-wrap items-center gap-4">
+                <a href="#primitives" class="btn-primary">Explore Vehicles</a>
+                <a href="#primitives" class="btn-secondary-dark">Contact Us</a>
+              </div>
+            </div>
+
+            <div class="border border-hairline bg-alabaster p-6">
+              <p class="spec-label mb-4">Form Input Foundation</p>
+              <label for="sample-input" class="mb-2 block text-xs font-semibold tracking-[0.08em] text-navy uppercase">
+                Vehicle Make or Keyword
+              </label>
+              <input
+                id="sample-input"
+                type="text"
+                placeholder="e.g. Mercedes-Benz, Lexus, Range Rover"
+                class="asaa-input"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Breakpoints & Roadmap -->
+        <div class="lg:col-span-6">
+          <p class="asaa-eyebrow text-gold-ink">05 · Responsive Foundation</p>
+          <h2 class="mt-3 text-[length:var(--text-display-sm)] text-navy">
+            Breakpoints &amp; Phase Status
+          </h2>
+
+          <div class="mt-8 overflow-hidden border border-hairline bg-alabaster">
+            <table class="w-full text-left text-sm">
+              <thead>
+                <tr class="border-b border-hairline bg-ivory-warm">
+                  <th class="px-4 py-3 font-mono text-[0.68rem] font-medium tracking-[0.14em] text-muted uppercase">Token</th>
+                  <th class="px-4 py-3 font-mono text-[0.68rem] font-medium tracking-[0.14em] text-muted uppercase">Width</th>
+                  <th class="px-4 py-3 font-mono text-[0.68rem] font-medium tracking-[0.14em] text-muted uppercase">Target Context</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-hairline">
+                {
+                  breakpoints.map((bp) => (
+                    <tr>
+                      <td class="px-4 py-3 font-mono text-xs font-medium text-navy">{bp.key}</td>
+                      <td class="px-4 py-3 font-mono text-xs text-slate">{bp.size} ({bp.rem})</td>
+                      <td class="px-4 py-3 text-slate">{bp.context}</td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Execution Gate Summary -->
+          <div class="mt-6 border border-hairline bg-alabaster p-6">
+            <div class="mb-4 flex items-center gap-2 text-navy">
+              <Layers class="h-4 w-4 text-gold-ink" aria-hidden="true" />
+              <h3 class="font-sans text-xs font-bold tracking-[0.14em] uppercase">
+                Five-Phase Execution Plan
+              </h3>
+            </div>
+            <ul class="space-y-3">
+              {
+                phases.map((item) => (
+                  <li class="flex items-center justify-between gap-4 border-b border-hairline/70 pb-2.5 text-sm last:border-b-0 last:pb-0">
+                    <div class="flex items-center gap-3">
+                      <span
+                        class:list={[
+                          'inline-flex h-6 w-6 shrink-0 items-center justify-center font-mono text-[0.65rem] font-medium',
+                          item.active ? 'bg-navy text-gold' : 'bg-ivory-warm text-muted',
+                        ]}
+                      >
+                        {item.phase}
+                      </span>
+                      <span class={item.active ? 'font-semibold text-navy' : 'text-slate'}>
+                        {item.title}
+                      </span>
+                    </div>
+                    <span
+                      class:list={[
+                        'hidden shrink-0 font-mono text-[0.64rem] tracking-[0.1em] uppercase sm:inline',
+                        item.active ? 'text-gold-ink' : 'text-muted',
+                      ]}
+                    >
+                      {item.status}
+                    </span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Technical Standards Strip -->
+      <div class="mt-14 grid gap-4 border-t border-hairline pt-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="flex items-start gap-3">
+          <Shield class="mt-0.5 h-5 w-5 shrink-0 text-gold-ink" aria-hidden="true" />
+          <div>
+            <p class="text-sm font-bold text-navy">Frontend-Only Scope</p>
+            <p class="mt-1 text-xs leading-relaxed text-slate">Zero backend, DB, auth, or payment infrastructure in Phase 1.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <Smartphone class="mt-0.5 h-5 w-5 shrink-0 text-gold-ink" aria-hidden="true" />
+          <div>
+            <p class="text-sm font-bold text-navy">Mobile-First Fluidity</p>
+            <p class="mt-1 text-xs leading-relaxed text-slate">Accessible skip link, keyboard drawer, overflow-clip protection.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <Sparkles class="mt-0.5 h-5 w-5 shrink-0 text-gold-ink" aria-hidden="true" />
+          <div>
+            <p class="text-sm font-bold text-navy">Motion Ready</p>
+            <p class="mt-1 text-xs leading-relaxed text-slate">GSAP, Swiper.js &amp; reduced-motion media rules preconfigured.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <Check class="mt-0.5 h-5 w-5 shrink-0 text-gold-ink" aria-hidden="true" />
+          <div>
+            <p class="text-sm font-bold text-navy">SEO Architecture</p>
+            <p class="mt-1 text-xs leading-relaxed text-slate">Canonical URLs, Open Graph, Twitter cards &amp; JSON-LD hook ready.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

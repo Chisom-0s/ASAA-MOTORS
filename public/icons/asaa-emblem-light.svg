@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 180" width="280" height="180" role="img" aria-label="ASAA MOTORS emblem">
+  <title>ASAA MOTORS Emblem (Light Surface)</title>
+  <defs>
+    <linearGradient id="asaa-el-gold-main" x1="62" y1="18" x2="215" y2="148" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C89E22" />
+      <stop offset="45%" stop-color="#A88218" />
+      <stop offset="100%" stop-color="#7D5E0D" />
+    </linearGradient>
+    <linearGradient id="asaa-el-gold-sheen" x1="36" y1="146" x2="232" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8A6914" />
+      <stop offset="42%" stop-color="#D4AF37" />
+      <stop offset="78%" stop-color="#A88218" />
+      <stop offset="100%" stop-color="#7D5E0D" />
+    </linearGradient>
+    <linearGradient id="asaa-el-navy-body" x1="88" y1="114" x2="228" y2="148" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1F44" />
+      <stop offset="55%" stop-color="#132C5C" />
+      <stop offset="100%" stop-color="#1A1A1A" />
+    </linearGradient>
+    <mask id="asaa-el-road-mask">
+      <rect x="0" y="0" width="280" height="180" fill="white" />
+      <path d="M51 133 L64 117 L71 120 L58 136 Z" fill="black" />
+      <path d="M72 108 L85 95 L91 98 L78 111 Z" fill="black" />
+      <path d="M94 87 L107 76 L112 79 L99 90 Z" fill="black" />
+      <path d="M117 69 L131 61 L135 64 L121 72 Z" fill="black" />
+      <path d="M141 56 L154 51 L157 53.5 L144 58.5 Z" fill="black" />
+      <path d="M164 49 L174 47 L176 48.8 L166 50.8 Z" fill="black" />
+    </mask>
+  </defs>
+
+  <!-- Sharp Apex "A" -->
+  <g>
+    <path d="M54 134 L128 16 L142 36 L82 128 Z" fill="url(#asaa-el-gold-main)" />
+    <path d="M128 16 L194 116 L168 116 L128 50 Z" fill="url(#asaa-el-gold-main)" />
+    <path d="M128 16 L134 45 L168 116 L159 116 L128 50 Z" fill="#E5C865" fill-opacity="0.35" />
+  </g>
+
+  <!-- Sweeping Curved Highway Ribbon -->
+  <path
+    d="M24 146 C68 88, 130 50, 232 45 C150 58, 96 92, 62 146 Z"
+    fill="url(#asaa-el-gold-sheen)"
+    mask="url(#asaa-el-road-mask)"
+  />
+
+  <!-- Sculpted Sports Coupe Silhouette (Midnight Navy for Light Surfaces) -->
+  <g>
+    <path
+      d="M71 146 C71 132, 82 125, 118 122 C131 108, 150 101, 179 102 C196 103, 212 112, 226 118 C240 124, 250 128, 258 134 C244 134, 230 138, 218 144 C194 147, 146 148, 71 146 Z"
+      fill="#F8F9FA"
+    />
+    <!-- Roofline -->
+    <path
+      d="M122 121 C134 108, 152 103, 178 104 C193 105, 206 112, 217 119 C205 113, 191 108, 176 107.5 C155 107, 139 111.5, 128 121.5 Z"
+      fill="url(#asaa-el-navy-body)"
+    />
+    <!-- Side window -->
+    <path
+      d="M148 119 C155 111.5, 168 109.5, 185 111 C193 112, 200 115.5, 207 120.5 C195 120, 173 120.5, 148 119 Z"
+      fill="none"
+      stroke="#0B1F44"
+      stroke-width="1.5"
+      stroke-linejoin="round"
+    />
+    <!-- Wing mirror -->
+    <path d="M180 120 L187.5 117.5 L188 120.5 L180 121.8 Z" fill="#0B1F44" />
+    <!-- Sculpted hood sweep -->
+    <path
+      d="M78 131 C96 123, 122 120.5, 151 123 C140 125, 118 127.5, 92 133 Z"
+      fill="url(#asaa-el-navy-body)"
+    />
+    <!-- Bumper lip -->
+    <path
+      d="M84 140 C97 142.5, 119 143, 137 139.5 C124 144.5, 98 145.5, 81 142.5 Z"
+      fill="#0B1F44"
+    />
+    <!-- Fender sweep -->
+    <path
+      d="M137 139 C150 127, 168 121.5, 190 123.5 C182 128, 176 135, 174 142 C164 139, 156 139, 146 142 Z"
+      fill="url(#asaa-el-navy-body)"
+    />
+    <!-- Trailing gold haunch & speed lines -->
+    <path
+      d="M188 126 C206 127.5, 224 131.5, 244 141 C226 135, 206 132, 186 133.5 Z"
+      fill="#A88218"
+    />
+    <path
+      d="M196 116 C218 119.5, 238 124.5, 258 133 C239 126, 219 121.8, 195 119.2 Z"
+      fill="url(#asaa-el-gold-sheen)"
+    />
+    <!-- Angular headlights -->
+    <path d="M78 132.2 L91 136 L88 137.8 L76.5 134 Z" fill="#0B1F44" />
+    <path d="M111 136.2 C119 135, 126 133.2, 134 131 C131 135.8, 123 138.6, 111 138.6 Z" fill="#D4AF37" />
+    <path d="M111 136.2 C119 135, 126 133.2, 134 131" fill="none" stroke="#0B1F44" stroke-width="1" />
+    <!-- Wheel arch edge -->
+    <path d="M73 144 C73 139.5, 74.2 135.8, 76.5 133.2" fill="none" stroke="#0B1F44" stroke-width="1.5" stroke-linecap="round" />
+  </g>
+</svg>

@@ -1,0 +1,361 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   ASAA MOTORS — Official Design System & Brand Tokens
+   Phase 1 Foundation
+   "DRIVEN BY TRUST. DEFINED BY EXCELLENCE."
+   ========================================================================== */
+
+@theme {
+  /* Official Brand Palette */
+  --color-navy: #0B1F44;
+  --color-navy-deep: #07142D;
+  --color-navy-soft: #132C5C;
+  --color-navy-muted: #1E3868;
+
+  --color-gold: #D4AF37;
+  --color-gold-light: #E5C865;
+  --color-gold-dark: #B08D22;
+  --color-gold-ink: #8A6B14; /* WCAG AA accessible gold accent on Ivory White */
+
+  --color-ivory: #F8F9FA;
+  --color-ivory-warm: #F1F2F4;
+  --color-alabaster: #FFFFFF;
+
+  --color-charcoal: #1A1A1A;
+  --color-charcoal-soft: #2A2A2A;
+  --color-slate: #4A5160;
+  --color-muted: #687080;
+  --color-hairline: #DDE1E7;
+  --color-hairline-dark: rgba(248, 249, 250, 0.14);
+
+  /* Semantic Aliases */
+  --color-surface-light: var(--color-ivory);
+  --color-surface-dark: var(--color-navy);
+  --color-surface-obsidian: var(--color-charcoal);
+  --color-text-primary: var(--color-charcoal);
+  --color-text-secondary: var(--color-slate);
+  --color-text-inverse: var(--color-ivory);
+  --color-accent: var(--color-gold);
+
+  /* Typography */
+  --font-display: "DM Serif Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Type Scale (Fluid Editorial Sizing) */
+  --text-display-xl: clamp(2.75rem, 5.4vw, 4.75rem);
+  --text-display-lg: clamp(2.2rem, 4vw, 3.5rem);
+  --text-display-md: clamp(1.7rem, 2.8vw, 2.5rem);
+  --text-display-sm: clamp(1.35rem, 2vw, 1.75rem);
+
+  /* Spacing & Layout */
+  --spacing-section: clamp(4rem, 7vw, 7rem);
+  --spacing-section-sm: clamp(2.5rem, 4.5vw, 4rem);
+  --container-max: 1360px;
+  --header-height: 5rem;
+
+  /* Elevation & Borders (Refined, architectural — avoid excessive rounding) */
+  --radius-none: 0px;
+  --radius-subtle: 2px;
+  --radius-card: 4px;
+  --shadow-subtle: 0 1px 2px rgba(11, 31, 68, 0.04), 0 6px 24px rgba(11, 31, 68, 0.06);
+  --shadow-elevated: 0 12px 40px rgba(7, 20, 45, 0.14);
+
+  /* Motion Curves */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+  --duration-slow: 600ms;
+
+  /* Explicit Responsive Breakpoints */
+  --breakpoint-sm: 40rem;   /* 640px  — Standard mobile landscape */
+  --breakpoint-md: 48rem;   /* 768px  — Tablet portrait */
+  --breakpoint-lg: 64rem;   /* 1024px — Laptop / tablet landscape */
+  --breakpoint-xl: 80rem;   /* 1280px — Desktop */
+  --breakpoint-2xl: 90rem;  /* 1440px — Wide showroom display */
+}
+
+/* ==========================================================================
+   CSS Custom Properties (Runtime Access & Theme Helpers)
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+  --asaa-navy: #0B1F44;
+  --asaa-gold: #D4AF37;
+  --asaa-ivory: #F8F9FA;
+  --asaa-charcoal: #1A1A1A;
+  --asaa-header-h: 5rem;
+}
+
+/* ==========================================================================
+   Base Document Reset & Editorial Defaults
+   ========================================================================== */
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  body {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+
+  main {
+    flex: 1 0 auto;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    color: inherit;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  img, svg, video {
+    display: block;
+    max-width: 100%;
+  }
+
+  button, a, input, select, textarea {
+    font: inherit;
+  }
+
+  ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-navy-deep);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+}
+
+/* ==========================================================================
+   Reusable Layout & Brand Utility Components
+   ========================================================================== */
+
+@layer components {
+  .asaa-container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .asaa-section {
+    padding-block: var(--spacing-section);
+  }
+
+  .asaa-section-sm {
+    padding-block: var(--spacing-section-sm);
+  }
+
+  .asaa-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .asaa-rule-gold {
+    display: inline-block;
+    width: 2.5rem;
+    height: 1px;
+    background: linear-gradient(90deg, var(--color-gold), rgba(212, 175, 55, 0.25));
+  }
+
+  .asaa-divider {
+    height: 1px;
+    width: 100%;
+    background-color: var(--color-hairline);
+  }
+
+  .asaa-divider-dark {
+    height: 1px;
+    width: 100%;
+    background-color: var(--color-hairline-dark);
+  }
+
+  /* Buttons — restrained architectural geometry */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    padding: 0.875rem 1.75rem;
+    background-color: var(--color-gold);
+    color: var(--color-navy-deep);
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1px solid var(--color-gold);
+    border-radius: var(--radius-subtle);
+    transition:
+      background-color var(--duration-fast) var(--ease-luxury),
+      border-color var(--duration-fast) var(--ease-luxury),
+      transform var(--duration-fast) var(--ease-luxury);
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-gold-light);
+    border-color: var(--color-gold-light);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary-dark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    padding: 0.875rem 1.75rem;
+    background-color: transparent;
+    color: var(--color-ivory);
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1px solid rgba(248, 249, 250, 0.35);
+    border-radius: var(--radius-subtle);
+    transition:
+      border-color var(--duration-fast) var(--ease-luxury),
+      background-color var(--duration-fast) var(--ease-luxury),
+      color var(--duration-fast) var(--ease-luxury);
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .btn-secondary-dark:hover {
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+    background-color: rgba(212, 175, 55, 0.06);
+  }
+
+  .btn-secondary-light {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    padding: 0.875rem 1.75rem;
+    background-color: transparent;
+    color: var(--color-navy);
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1px solid var(--color-navy);
+    border-radius: var(--radius-subtle);
+    transition:
+      background-color var(--duration-fast) var(--ease-luxury),
+      color var(--duration-fast) var(--ease-luxury);
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .btn-secondary-light:hover {
+    background-color: var(--color-navy);
+    color: var(--color-ivory);
+  }
+
+  /* Technical spec label */
+  .spec-label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .spec-value {
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-charcoal);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Subtle hairline form input foundation */
+  .asaa-input {
+    width: 100%;
+    padding: 0.75rem 0.875rem;
+    background-color: var(--color-alabaster);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-subtle);
+    color: var(--color-charcoal);
+    font-size: 0.9375rem;
+    transition: border-color var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard);
+  }
+
+  .asaa-input:focus {
+    outline: none;
+    border-color: var(--color-navy);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+  }
+
+  /* Accessible Skip Link */
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 1rem;
+    z-index: 100;
+    background-color: var(--color-navy);
+    color: var(--color-ivory);
+    padding: 0.75rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border: 1px solid var(--color-gold);
+    border-radius: var(--radius-subtle);
+    text-decoration: none;
+  }
+
+  .skip-link:focus {
+    left: 1rem;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion Respect
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

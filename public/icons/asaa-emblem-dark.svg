@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 180" width="280" height="180" role="img" aria-label="ASAA MOTORS emblem">
+  <title>ASAA MOTORS Emblem (Dark Surface)</title>
+  <defs>
+    <linearGradient id="asaa-ed-gold-main" x1="62" y1="18" x2="215" y2="148" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6DE8A" />
+      <stop offset="32%" stop-color="#DFBA4A" />
+      <stop offset="68%" stop-color="#C89F28" />
+      <stop offset="100%" stop-color="#9B7715" />
+    </linearGradient>
+    <linearGradient id="asaa-ed-gold-sheen" x1="36" y1="146" x2="232" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B0891E" />
+      <stop offset="38%" stop-color="#F2D674" />
+      <stop offset="72%" stop-color="#D4AF37" />
+      <stop offset="100%" stop-color="#F8E7A2" />
+    </linearGradient>
+    <linearGradient id="asaa-ed-car-body" x1="88" y1="114" x2="228" y2="148" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="48%" stop-color="#E4E9F0" />
+      <stop offset="100%" stop-color="#9EA9B8" />
+    </linearGradient>
+    <linearGradient id="asaa-ed-car-glass" x1="128" y1="104" x2="196" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8F9FA" />
+      <stop offset="100%" stop-color="#6B788A" />
+    </linearGradient>
+    <linearGradient id="asaa-ed-led" x1="82" y1="130" x2="122" y2="138" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#CFE6FF" />
+    </linearGradient>
+    <!-- Negative-space mask so road lane dashes stay genuinely transparent -->
+    <mask id="asaa-ed-road-mask">
+      <rect x="0" y="0" width="280" height="180" fill="white" />
+      <!-- Perspective dashed lane markings -->
+      <path d="M51 133 L64 117 L71 120 L58 136 Z" fill="black" />
+      <path d="M72 108 L85 95 L91 98 L78 111 Z" fill="black" />
+      <path d="M94 87 L107 76 L112 79 L99 90 Z" fill="black" />
+      <path d="M117 69 L131 61 L135 64 L121 72 Z" fill="black" />
+      <path d="M141 56 L154 51 L157 53.5 L144 58.5 Z" fill="black" />
+      <path d="M164 49 L174 47 L176 48.8 L166 50.8 Z" fill="black" />
+    </mask>
+  </defs>
+
+  <!-- Sharp Apex "A" -->
+  <g>
+    <!-- Left leg outer facet -->
+    <path d="M54 134 L128 16 L142 36 L82 128 Z" fill="url(#asaa-ed-gold-main)" />
+    <!-- Left leg subtle shadow inner edge -->
+    <path d="M128 16 L133 44 L88 119 L82 128 Z" fill="#8C6B14" fill-opacity="0.35" />
+    <!-- Right leg -->
+    <path d="M128 16 L194 116 L168 116 L128 50 Z" fill="url(#asaa-ed-gold-main)" />
+    <!-- Inner specular ridge -->
+    <path d="M128 16 L134 45 L168 116 L159 116 L128 50 Z" fill="#FFF2B8" fill-opacity="0.28" />
+  </g>
+
+  <!-- Sweeping Curved Highway Ribbon with True Transparent Cutouts -->
+  <path
+    d="M24 146 C68 88, 130 50, 232 45 C150 58, 96 92, 62 146 Z"
+    fill="url(#asaa-ed-gold-sheen)"
+    mask="url(#asaa-ed-road-mask)"
+  />
+  <!-- Subtle crisp upper edge gleam on highway -->
+  <path
+    d="M26 144 C70 87, 132 50.5, 229 45.2"
+    fill="none"
+    stroke="#FFF3BF"
+    stroke-width="1.35"
+    stroke-linecap="round"
+    stroke-opacity="0.85"
+  />
+
+  <!-- Sculpted Sports Coupe Silhouette (Foreground) -->
+  <g>
+    <!-- Dark undercarriage body separation silhouette for legibility over A -->
+    <path
+      d="M71 146 C71 132, 82 125, 118 122 C131 108, 150 101, 179 102 C196 103, 212 112, 226 118 C240 124, 250 128, 258 134 C244 134, 230 138, 218 144 C194 147, 146 148, 71 146 Z"
+      fill="#0B1F44"
+      fill-opacity="0.92"
+    />
+    <!-- Roofline & fastback contour -->
+    <path
+      d="M122 121 C134 108, 152 103, 178 104 C193 105, 206 112, 217 119 C205 113, 191 108, 176 107.5 C155 107, 139 111.5, 128 121.5 Z"
+      fill="url(#asaa-ed-car-glass)"
+    />
+    <!-- Side window & greenhouse frame -->
+    <path
+      d="M148 119 C155 111.5, 168 109.5, 185 111 C193 112, 200 115.5, 207 120.5 C195 120, 173 120.5, 148 119 Z"
+      fill="none"
+      stroke="#DCE3EE"
+      stroke-width="1.35"
+      stroke-linejoin="round"
+    />
+    <!-- Wing mirror -->
+    <path d="M180 120 L187.5 117.5 L188 120.5 L180 121.8 Z" fill="#E8EDF4" />
+    <!-- Sculpted hood highlight sweep -->
+    <path
+      d="M78 131 C96 123, 122 120.5, 151 123 C140 125, 118 127.5, 92 133 Z"
+      fill="url(#asaa-ed-car-body)"
+    />
+    <!-- Front grille / bumper lower lip -->
+    <path
+      d="M84 140 C97 142.5, 119 143, 137 139.5 C124 144.5, 98 145.5, 81 142.5 Z"
+      fill="#C9D2DF"
+      fill-opacity="0.85"
+    />
+    <!-- Flared fender / beltline metallic sweep -->
+    <path
+      d="M137 139 C150 127, 168 121.5, 190 123.5 C182 128, 176 135, 174 142 C164 139, 156 139, 146 142 Z"
+      fill="url(#asaa-ed-car-body)"
+    />
+    <!-- Trailing coupe haunch highlight -->
+    <path
+      d="M188 126 C206 127.5, 224 131.5, 244 141 C226 135, 206 132, 186 133.5 Z"
+      fill="#D4AF37"
+      fill-opacity="0.92"
+    />
+    <!-- Trailing upper speed line -->
+    <path
+      d="M196 116 C218 119.5, 238 124.5, 258 133 C239 126, 219 121.8, 195 119.2 Z"
+      fill="url(#asaa-ed-gold-sheen)"
+    />
+    <!-- Sharp LED Headlights -->
+    <path
+      d="M78 132.2 L91 136 L88 137.8 L76.5 134 Z"
+      fill="url(#asaa-ed-led)"
+    />
+    <path
+      d="M111 136.2 C119 135, 126 133.2, 134 131 C131 135.8, 123 138.6, 111 138.6 Z"
+      fill="url(#asaa-ed-led)"
+    />
+    <path
+      d="M114 137 C120 136.2, 126 134.8, 130 133.4"
+      fill="none"
+      stroke="#FFFFFF"
+      stroke-width="1.2"
+      stroke-linecap="round"
+    />
+    <!-- Subtle wheel arch rim curve -->
+    <path
+      d="M73 144 C73 139.5, 74.2 135.8, 76.5 133.2"
+      fill="none"
+      stroke="#AEB8C7"
+      stroke-width="1.4"
+      stroke-linecap="round"
+    />
+  </g>
+</svg>

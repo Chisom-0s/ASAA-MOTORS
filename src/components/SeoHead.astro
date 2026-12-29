@@ -1,0 +1,82 @@
+---
+import { SITE_CONFIG } from '@data/site';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article' | 'product';
+  noIndex?: boolean;
+  structuredData?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+const {
+  title,
+  description = SITE_CONFIG.seo.defaultDescription,
+  canonicalPath,
+  ogImage = SITE_CONFIG.seo.ogImage,
+  ogType = 'website',
+  noIndex = false,
+  structuredData,
+} = Astro.props;
+
+const pageTitle = title
+  ? SITE_CONFIG.seo.titleTemplate.replace('%s', title)
+  : SITE_CONFIG.seo.defaultTitle;
+
+const siteBase = Astro.site?.toString().replace(/\/$/, '') ?? SITE_CONFIG.seo.canonicalBase;
+const resolvedPath = canonicalPath ?? Astro.url.pathname;
+const canonicalUrl = new URL(resolvedPath, `${siteBase}/`).toString();
+const ogImageUrl = ogImage.startsWith('http')
+  ? ogImage
+  : new URL(ogImage, `${siteBase}/`).toString();
+
+const googleFontsUrl =
+  'https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700;800&display=swap';
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content={SITE_CONFIG.seo.themeColor} />
+<meta name="generator" content={Astro.generator} />
+
+<title>{pageTitle}</title>
+<meta name="description" content={description} />
+{noIndex && <meta name="robots" content="noindex, nofollow" />}
+<link rel="canonical" href={canonicalUrl} />
+
+<!-- Brand Icons / Favicon -->
+<link rel="icon" type="image/svg+xml" href="/icons/favicon.svg" />
+<link rel="apple-touch-icon" href="/icons/favicon.svg" />
+
+<!-- Typography: DM Serif Display + Manrope + JetBrains Mono -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href={googleFontsUrl} rel="stylesheet" />
+
+<!-- Open Graph -->
+<meta property="og:site_name" content={SITE_CONFIG.brand.name} />
+<meta property="og:type" content={ogType} />
+<meta property="og:title" content={pageTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={ogImageUrl} />
+<meta property="og:locale" content={SITE_CONFIG.seo.locale} />
+
+<!-- Twitter / X Card -->
+<meta name="twitter:card" content={SITE_CONFIG.seo.twitterCard} />
+<meta name="twitter:title" content={pageTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
+
+<!-- Optional Schema.org Structured Data (populated in later phases with verified facts only) -->
+{
+  structuredData && (
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(structuredData)}
+    />
+  )
+}

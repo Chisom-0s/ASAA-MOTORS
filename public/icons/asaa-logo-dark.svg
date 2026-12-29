@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 96" width="600" height="96" role="img" aria-label="ASAA MOTORS">
+  <title>ASAA MOTORS Horizontal Logo (Dark Surface)</title>
+  <defs>
+    <linearGradient id="asaa-ld-gold" x1="12" y1="8" x2="118" y2="82" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6DE8A" />
+      <stop offset="48%" stop-color="#D4AF37" />
+      <stop offset="100%" stop-color="#9A7616" />
+    </linearGradient>
+    <linearGradient id="asaa-ld-word-gold" x1="364" y1="30" x2="588" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5DC82" />
+      <stop offset="48%" stop-color="#D4AF37" />
+      <stop offset="100%" stop-color="#B0891D" />
+    </linearGradient>
+    <mask id="asaa-ld-road-mask">
+      <rect x="0" y="0" width="144" height="96" fill="white" />
+      <path d="M26 69 L33 61 L37 62.8 L30 70.8 Z" fill="black" />
+      <path d="M38 56 L45 49 L48.5 50.8 L41.5 57.8 Z" fill="black" />
+      <path d="M51 44 L58 38 L61 39.8 L54 45.8 Z" fill="black" />
+      <path d="M64 34.5 L72 30.2 L74.5 31.8 L66.5 36.2 Z" fill="black" />
+      <path d="M77.5 27.8 L84.5 25.2 L86.5 26.6 L79.5 29.2 Z" fill="black" />
+    </mask>
+  </defs>
+
+  <!-- Compact Emblem -->
+  <g transform="translate(4, 2)">
+    <path d="M27 70 L65 10 L72 20 L42 67 Z" fill="url(#asaa-ld-gold)" />
+    <path d="M65 10 L99 61 L86 61 L65 27 Z" fill="url(#asaa-ld-gold)" />
+    <path d="M12 76 C36 46, 68 25, 118 22 C76 29, 49 47, 32 76 Z" fill="url(#asaa-ld-gold)" mask="url(#asaa-ld-road-mask)" />
+    <!-- Foreground Coupe -->
+    <path d="M35 76 C35 69, 41 65, 60 63 C67 56, 77 52, 92 52.5 C101 53, 109 57.5, 116 61 C123 64, 129 66.5, 134 70 C125 70, 118 72, 111 75 C98 76.5, 74 77, 35 76 Z" fill="#0B1F44" fill-opacity="0.94" />
+    <path d="M62 62.5 C69 55.8, 78 53, 91 53.6 C99 54, 106 57.8, 112 61.5 C105 58.2, 98 55.5, 90 55.2 C79 55, 71 57.5, 65 62.8 Z" fill="#E8EDF4" />
+    <path d="M75 61.8 C79 57.8, 86 56.8, 95 57.6 C99 58, 103 60, 106 62.4" fill="none" stroke="#DCE3EE" stroke-width="1" />
+    <path d="M39 68 C48 64, 62 62.6, 77 63.8 C71 65, 60 66.2, 46 69 Z" fill="#F8F9FA" />
+    <path d="M70 72.2 C77 66, 86 63, 98 64 C93.5 66.5, 90.5 70, 89.5 73.6 C84 72.2, 80 72.2, 74.5 73.6 Z" fill="#E4E9F0" />
+    <path d="M97 65.5 C106 66.5, 116 68.5, 126 73.5 C117 70.4, 106 68.8, 95.5 69.5 Z" fill="#D4AF37" />
+    <path d="M101 60.2 C112 62, 123 64.6, 134 69.2 C123 65.4, 113 63.2, 100.5 61.8 Z" fill="url(#asaa-ld-gold)" />
+    <path d="M56 70.8 C60.5 70.2, 64 69.2, 68.5 68 C67 70.6, 62.5 72, 56 72 Z" fill="#FFFFFF" />
+  </g>
+
+  <!-- Subtle vertical separator -->
+  <line x1="150" y1="22" x2="150" y2="74" stroke="#D4AF37" stroke-opacity="0.35" stroke-width="1" />
+
+  <!-- Custom Geometric Wordmark: ASAA (Ivory White, pure vector paths) -->
+  <g fill="#F8F9FA" transform="translate(170, 0)">
+    <!-- A (chevron apex with gold inner accent) -->
+    <path d="M0 62 L17.5 31 L22.5 31 L40 62 L32.2 62 L20 39.2 L7.8 62 Z" />
+    <path d="M16 56.5 L20 49 L24 56.5 Z" fill="#D4AF37" />
+    <!-- S -->
+    <path d="M84 37.5 H59.5 C56.2 37.5 54.8 38.8 54.8 40.8 C54.8 42.8 56.2 44 59.5 44 H76 C82.5 44 86.2 47.2 86.2 53 C86.2 58.8 82.4 62 75.5 62 H47.5 V55.5 H74.5 C77.8 55.5 79.4 54.2 79.4 52.2 C79.4 50.2 77.8 49 74.5 49 H58.2 C51.5 49 47.8 45.8 47.8 40.2 C47.8 34.4 51.8 31 58.8 31 H84 Z" />
+    <!-- A -->
+    <path d="M93 62 L110.5 31 L115.5 31 L133 62 L125.2 62 L113 39.2 L100.8 62 Z" />
+    <!-- A -->
+    <path d="M139 62 L156.5 31 L161.5 31 L179 62 L171.2 62 L159 39.2 L146.8 62 Z" />
+  </g>
+
+  <!-- Custom Geometric Wordmark: MOTORS (Brushed Royal Gold, pure vector paths — zero font fallback) -->
+  <g fill="url(#asaa-ld-word-gold)" transform="translate(368, 0)">
+    <!-- M -->
+    <path d="M0 62 V31 H7.5 L19 49.5 L30.5 31 H38 V62 H31.2 V42 L20.4 58.5 H17.6 L6.8 42 V62 Z" />
+    <!-- O -->
+    <path fill-rule="evenodd" d="M55 31 H69 C76.2 31 80.5 35.2 80.5 41.8 V51.2 C80.5 57.8 76.2 62 69 62 H55 C47.8 62 43.5 57.8 43.5 51.2 V41.8 C43.5 35.2 47.8 31 55 31 Z M56 37.5 C52.2 37.5 50.4 39.2 50.4 42.6 V50.4 C50.4 53.8 52.2 55.5 56 55.5 H68 C71.8 55.5 73.6 53.8 73.6 50.4 V42.6 C73.6 39.2 71.8 37.5 68 37.5 Z" />
+    <!-- T -->
+    <path d="M84 31 H116 V37.5 H103.5 V62 H96.5 V37.5 H84 Z" />
+    <!-- O -->
+    <path fill-rule="evenodd" d="M130.5 31 H144.5 C151.7 31 156 35.2 156 41.8 V51.2 C156 57.8 151.7 62 144.5 62 H130.5 C123.3 62 119 57.8 119 51.2 V41.8 C119 35.2 123.3 31 130.5 31 Z M131.5 37.5 C127.7 37.5 125.9 39.2 125.9 42.6 V50.4 C125.9 53.8 127.7 55.5 131.5 55.5 H143.5 C147.3 55.5 149.1 53.8 149.1 50.4 V42.6 C149.1 39.2 147.3 37.5 143.5 37.5 Z" />
+    <!-- R -->
+    <path fill-rule="evenodd" d="M161.5 31 H184.5 C191.2 31 195.2 34.4 195.2 40.4 C195.2 45.2 192.6 48.2 187.8 49.4 L196 62 H187.8 L180.5 50.2 H168.3 V62 H161.5 Z M168.3 37.2 V44.2 H183.8 C186.8 44.2 188.3 42.8 188.3 40.7 C188.3 38.6 186.8 37.2 183.8 37.2 Z" />
+    <!-- S -->
+    <path d="M229.5 37.5 H209.5 C206.6 37.5 205.2 38.7 205.2 40.6 C205.2 42.5 206.6 43.7 209.5 43.7 H222.5 C228.5 43.7 232 46.9 232 52.8 C232 58.7 228.3 62 221.8 62 H198.5 V55.5 H220.8 C223.8 55.5 225.2 54.3 225.2 52.3 C225.2 50.3 223.8 49.1 220.8 49.1 H208.2 C202 49.1 198.5 45.9 198.5 40.3 C198.5 34.4 202.2 31 208.8 31 H229.5 Z" />
+  </g>
+</svg>

@@ -1,0 +1,152 @@
+---
+import { Menu, X } from '@lucide/astro';
+import BrandLogo from '@components/BrandLogo.astro';
+import { PRIMARY_NAV } from '@data/navigation';
+import { SITE_CONFIG } from '@data/site';
+
+export interface Props {
+  activePath?: string;
+}
+
+const { activePath = Astro.url.pathname } = Astro.props;
+---
+
+<header
+  id="site-header"
+  class="sticky top-0 z-50 w-full border-b border-ivory/12 bg-navy/96 text-ivory backdrop-blur-md transition-colors duration-300"
+>
+  <div class="asaa-container flex h-20 items-center justify-between gap-6">
+    <!-- Brand Lockup -->
+    <a
+      href="/"
+      class="inline-flex shrink-0 items-center focus-visible:outline-gold"
+      aria-label={`${SITE_CONFIG.brand.name} — Home`}
+    >
+      <BrandLogo
+        variant="horizontal"
+        theme="dark"
+        eager={true}
+        class="h-10 w-auto sm:h-11"
+      />
+    </a>
+
+    <!-- Desktop Navigation Foundation -->
+    <nav aria-label="Primary navigation" class="hidden items-center gap-7 lg:flex">
+      {
+        PRIMARY_NAV.map((item) => {
+          const isActive = activePath === item.href;
+          return (
+            <a
+              href={item.href}
+              aria-current={isActive ? 'page' : undefined}
+              class:list={[
+                'relative py-1 text-[0.78rem] font-semibold tracking-[0.14em] uppercase transition-colors duration-200',
+                isActive ? 'text-gold' : 'text-ivory/82 hover:text-gold',
+              ]}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <!-- Right Action Slot (Phase 1 Status / Future WhatsApp Enquiry CTA) -->
+    <div class="hidden items-center gap-4 lg:flex">
+      <span
+        class="inline-flex items-center gap-2 border border-gold/35 bg-gold/8 px-3 py-1.5 font-mono text-[0.68rem] font-medium tracking-[0.16em] text-gold uppercase"
+      >
+        <span class="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true"></span>
+        Phase 01 · System
+      </span>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      type="button"
+      id="mobile-menu-toggle"
+      aria-controls="mobile-menu-drawer"
+      aria-expanded="false"
+      aria-label="Open navigation menu"
+      class="inline-flex h-11 w-11 items-center justify-center border border-ivory/20 text-ivory transition-colors hover:border-gold hover:text-gold lg:hidden"
+    >
+      <Menu class="h-5 w-5" id="menu-icon-open" aria-hidden="true" />
+      <X class="hidden h-5 w-5" id="menu-icon-close" aria-hidden="true" />
+    </button>
+  </div>
+
+  <!-- Refined Gold Hairline Base -->
+  <div
+    class="h-px w-full bg-linear-to-r from-transparent via-gold/45 to-transparent"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div
+    id="mobile-menu-drawer"
+    hidden
+    class="border-t border-ivory/10 bg-navy-deep lg:hidden"
+  >
+    <nav aria-label="Mobile navigation" class="asaa-container flex flex-col py-6">
+      <p class="asaa-eyebrow mb-4 text-gold/80">Brand System</p>
+      <ul class="flex flex-col divide-y divide-ivory/10">
+        {
+          PRIMARY_NAV.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="flex items-center justify-between py-3.5 text-sm font-semibold tracking-[0.08em] text-ivory uppercase transition-colors hover:text-gold"
+                data-mobile-nav-link
+              >
+                <span>{item.label}</span>
+                {item.description && (
+                  <span class="font-sans text-xs font-normal tracking-normal text-ivory/50 normal-case">
+                    {item.description}
+                  </span>
+                )}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-6 flex items-center justify-between border-t border-ivory/10 pt-5">
+        <span class="font-mono text-[0.68rem] tracking-[0.16em] text-gold uppercase">
+          Phase 01 · Foundation
+        </span>
+        <span class="text-xs text-ivory/55">Demo Build</span>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-menu-drawer');
+  const iconOpen = document.getElementById('menu-icon-open');
+  const iconClose = document.getElementById('menu-icon-close');
+
+  function setMenuOpen(open: boolean) {
+    if (!toggleBtn || !drawer || !iconOpen || !iconClose) return;
+    drawer.hidden = !open;
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    toggleBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    iconOpen.classList.toggle('hidden', open);
+    iconClose.classList.toggle('hidden', !open);
+  }
+
+  toggleBtn?.addEventListener('click', () => {
+    const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+    setMenuOpen(!isOpen);
+  });
+
+  drawer?.querySelectorAll('[data-mobile-nav-link]').forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggleBtn?.getAttribute('aria-expanded') === 'true') {
+      setMenuOpen(false);
+      toggleBtn.focus();
+    }
+  });
+</script>

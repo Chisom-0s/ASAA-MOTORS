@@ -1,0 +1,102 @@
+---
+import { Mail, MapPin, Clock, Phone } from '@lucide/astro';
+import BrandLogo from '@components/BrandLogo.astro';
+import { PLANNED_SHOWROOM_NAV, PRIMARY_NAV } from '@data/navigation';
+import { SITE_CONFIG } from '@data/site';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="border-t border-gold/25 bg-navy-deep text-ivory">
+  <div class="asaa-container py-16 lg:py-20">
+    <div class="grid gap-12 lg:grid-cols-12">
+      <!-- Brand Identity Column -->
+      <div class="lg:col-span-5">
+        <a href="/" aria-label={`${SITE_CONFIG.brand.name} — Home`} class="inline-block">
+          <BrandLogo variant="horizontal" theme="dark" class="h-11 w-auto" />
+        </a>
+        <p class="asaa-eyebrow mt-5 text-gold/90">
+          {SITE_CONFIG.brand.tagline}
+        </p>
+        <p class="mt-4 max-w-md text-sm leading-relaxed text-ivory/70">
+          A refined digital showroom foundation built for clarity, automotive presentation,
+          and customer confidence. Client demonstration environment — awaiting final verified
+          business details.
+        </p>
+      </div>
+
+      <!-- Foundation Sections Column -->
+      <div class="sm:col-span-6 lg:col-span-2">
+        <h2 class="font-mono text-[0.7rem] font-medium tracking-[0.2em] text-gold uppercase">
+          Phase 1 Spec
+        </h2>
+        <ul class="mt-5 space-y-3 text-sm text-ivory/75">
+          {
+            PRIMARY_NAV.map((item) => (
+              <li>
+                <a href={item.href} class="transition-colors hover:text-gold">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Planned Showroom Routes Column -->
+      <div class="sm:col-span-6 lg:col-span-2">
+        <h2 class="font-mono text-[0.7rem] font-medium tracking-[0.2em] text-gold uppercase">
+          Roadmap
+        </h2>
+        <ul class="mt-5 space-y-3 text-sm text-ivory/55">
+          {
+            PLANNED_SHOWROOM_NAV.map((item) => (
+              <li class="flex items-center justify-between gap-2">
+                <span>{item.label}</span>
+                <span class="font-mono text-[0.62rem] tracking-[0.12em] text-ivory/40 uppercase">
+                  P{item.phase}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Editable Business Detail Placeholders Column -->
+      <div class="lg:col-span-3">
+        <h2 class="font-mono text-[0.7rem] font-medium tracking-[0.2em] text-gold uppercase">
+          Dealership Details
+        </h2>
+        <ul class="mt-5 space-y-3.5 text-sm text-ivory/70">
+          <li class="flex items-start gap-3">
+            <MapPin class="mt-0.5 h-4 w-4 shrink-0 text-gold/80" aria-hidden="true" />
+            <span>{SITE_CONFIG.contact.addressDisplay}</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <Phone class="mt-0.5 h-4 w-4 shrink-0 text-gold/80" aria-hidden="true" />
+            <span>{SITE_CONFIG.contact.phoneDisplay}</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <Mail class="mt-0.5 h-4 w-4 shrink-0 text-gold/80" aria-hidden="true" />
+            <span>{SITE_CONFIG.contact.emailDisplay}</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <Clock class="mt-0.5 h-4 w-4 shrink-0 text-gold/80" aria-hidden="true" />
+            <span>{SITE_CONFIG.contact.hoursDisplay}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom Legal / Demo Meta Bar -->
+    <div class="asaa-divider-dark mt-14"></div>
+    <div class="mt-6 flex flex-col gap-4 text-xs text-ivory/55 md:flex-row md:items-center md:justify-between">
+      <p>
+        &copy; {currentYear} {SITE_CONFIG.brand.name}. Frontend demonstration build.
+      </p>
+      <p class="font-mono text-[0.68rem] tracking-[0.08em] text-ivory/45">
+        {SITE_CONFIG.brand.demoNotice}
+      </p>
+    </div>
+  </div>
+</footer>
