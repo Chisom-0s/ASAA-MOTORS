@@ -1,0 +1,305 @@
+---
+import { ArrowLeft, Check, Copy, Info, MessageCircle, ShieldCheck } from '@lucide/astro';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import VehicleGallery from '@components/VehicleGallery.astro';
+import VehicleCard from '@components/VehicleCard.astro';
+import { DEMO_VEHICLES } from '@data/demo-vehicles';
+import { SITE_CONFIG } from '@data/site';
+import type { Vehicle } from '@data/vehicles';
+import { formatCurrency, formatMileage } from '@utils/format';
+import { buildVehicleEnquiryMessage, getWhatsAppLink } from '@utils/whatsapp';
+
+export function getStaticPaths() {
+  return DEMO_VEHICLES.map((vehicle) => ({
+    params: { slug: vehicle.slug },
+    props: { vehicle },
+  }));
+}
+
+interface Props {
+  vehicle: Vehicle;
+}
+
+const { vehicle } = Astro.props;
+const title = `${vehicle.year} ${vehicle.make} ${vehicle.model}`;
+const priceFormatted = formatCurrency(vehicle.price, vehicle.currency);
+
+const siteBase = Astro.site?.toString().replace(/\/$/, '') ?? SITE_CONFIG.seo.canonicalBase;
+const pageUrl = `${siteBase}/vehicles/${vehicle.slug}`;
+
+const waMessage = buildVehicleEnquiryMessage({
+  make: vehicle.make,
+  model: vehicle.model,
+  year: vehicle.year,
+  priceFormatted,
+  pageUrl,
+});
+const wa = getWhatsAppLink(waMessage);
+
+// Related vehicles: prioritize same body type or same make, then nearest price
+const relatedVehicles = DEMO_VEHICLES.filter((v) => v.id !== vehicle.id)
+  .sort((a, b) => {
+    const scoreA =
+      (a.specs.bodyType === vehicle.specs.bodyType ? 2 : 0) +
+      (a.make === vehicle.make ? 1 : 0);
+    const scoreB =
+      (b.specs.bodyType === vehicle.specs.bodyType ? 2 : 0) +
+      (b.make === vehicle.make ? 1 : 0);
+    if (scoreB !== scoreA) return scoreB - scoreA;
+    return Math.abs(a.price - vehicle.price) - Math.abs(b.price - vehicle.price);
+  })
+  .slice(0, 3);
+
+const specRows = [
+  { label: 'Year', value: String(vehicle.year) },
+  { label: 'Mileage', value: formatMileage(vehicle.specs.mileageKm) },
+  { label: 'Condition', value: vehicle.condition },
+  { label: 'Transmission', value: vehicle.specs.transmission },
+  { label: 'Fuel Type', value: vehicle.specs.fuelType },
+  { label: 'Engine Capacity', value: vehicle.specs.engineCapacity },
+  { label: 'Body Type', value: vehicle.specs.bodyType },
+  { label: 'Drivetrain', value: vehicle.specs.drivetrain ?? '—' },
+  { label: 'Seating', value: vehicle.specs.seating ? `${vehicle.specs.seating} Passengers` : '—' },
+  { label: 'Exterior Colour', value: vehicle.specs.exteriorColor ?? '—' },
+  { label: 'Interior Colour', value: vehicle.specs.interiorColor ?? '—' },
+  { label: 'Reference ID', value: vehicle.id.toUpperCase() },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={`${title} demonstration listing at ASAA MOTORS. ${vehicle.summary}`}
+  ogImage={vehicle.images[0].src}
+  ogType="product"
+  activePath="/vehicles"
+>
+  <!-- Breadcrumb Bar -->
+  <div class="border-b border-hairline bg-alabaster">
+    <div class="asaa-container flex flex-wrap items-center justify-between gap-4 py-4">
+      <nav aria-label="Breadcrumb" class="font-mono text-[0.66rem] tracking-[0.14em] text-muted uppercase">
+        <a href="/" class="transition-colors hover:text-navy">Home</a>
+        <span class="mx-2 text-hairline">/</span>
+        <a href="/vehicles" class="transition-colors hover:text-navy">Browse Vehicles</a>
+        <span class="mx-2 text-hairline">/</span>
+        <span class="text-navy">{vehicle.make} {vehicle.model}</span>
+      </nav>
+
+      <a
+        href="/vehicles"
+        class="inline-flex items-center gap-1.5 font-mono text-[0.66rem] tracking-[0.14em] text-slate uppercase transition-colors hover:text-navy"
+      >
+        <ArrowLeft class="h-3.5 w-3.5" aria-hidden="true" />
+        Back to Inventory
+      </a>
+    </div>
+  </div>
+
+  <!-- Primary Vehicle Showcase -->
+  <section class="border-b border-hairline bg-ivory py-10 sm:py-14">
+    <div class="asaa-container">
+      <!-- Explicit Demo Banner -->
+      <div class="mb-7 flex flex-wrap items-center justify-between gap-3 border border-gold-ink/30 bg-gold/8 px-5 py-3">
+        <div class="flex items-center gap-2.5">
+          <Info class="h-4 w-4 shrink-0 text-gold-ink" aria-hidden="true" />
+          <p class="font-mono text-[0.66rem] font-medium tracking-[0.14em] text-navy uppercase">
+            Demonstration Listing · Not Actual Dealership Inventory
+          </p>
+        </div>
+        <span class="text-xs text-slate">Sample specs &amp; illustrative USD pricing</span>
+      </div>
+
+      <div class="grid gap-10 lg:grid-cols-12">
+        <!-- Left: Gallery -->
+        <div class="lg:col-span-7">
+          <VehicleGallery
+            images={vehicle.images}
+            vehicleTitle={title}
+            availability={vehicle.availability}
+            condition={vehicle.condition}
+          />
+        </div>
+
+        <!-- Right: Summary & WhatsApp Enquiry Card -->
+        <div class="flex flex-col gap-6 lg:col-span-5">
+          <div class="border border-hairline bg-alabaster p-7 sm:p-8">
+            <p class="font-mono text-[0.68rem] tracking-[0.16em] text-gold-ink uppercase">
+              {vehicle.year} · {vehicle.specs.bodyType} · {vehicle.availability}
+            </p>
+            <h1 class="mt-3 font-display text-[length:var(--text-display-md)] leading-[1.1] text-navy">
+              {vehicle.make} {vehicle.model}
+            </h1>
+            {
+              vehicle.trim && (
+                <p class="mt-1.5 font-mono text-xs tracking-[0.1em] text-slate uppercase">
+                  {vehicle.trim}
+                </p>
+              )
+            }
+
+            <div class="mt-6 border-y border-hairline py-5">
+              <span class="spec-label block">Advertised Demonstration Price</span>
+              <p class="mt-1 font-sans text-3xl font-bold text-charcoal tabular-nums">
+                {priceFormatted}
+                <span class="ml-2 font-mono text-[0.64rem] font-normal tracking-[0.14em] text-muted uppercase">
+                  {vehicle.currency} · Demo
+                </span>
+              </p>
+            </div>
+
+            <p class="mt-5 text-sm leading-relaxed text-slate">
+              {vehicle.summary}
+            </p>
+
+            <!-- WhatsApp Enquiry CTA -->
+            <div class="mt-7 space-y-3">
+              {
+                wa.href ? (
+                  <a
+                    href={wa.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-primary w-full justify-center"
+                  >
+                    <MessageCircle class="h-4 w-4" aria-hidden="true" />
+                    Enquire on WhatsApp
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    id="detail-copy-wa"
+                    data-copy-msg={waMessage}
+                    class="btn-primary w-full justify-center"
+                  >
+                    <Copy class="h-4 w-4" id="detail-copy-icon" aria-hidden="true" />
+                    <Check class="hidden h-4 w-4" id="detail-copied-icon" aria-hidden="true" />
+                    <span id="detail-copy-label">Copy WhatsApp Enquiry</span>
+                  </button>
+                )
+              }
+
+              <a href="/#contact" class="btn-secondary-light w-full justify-center">
+                View Contact Details
+              </a>
+
+              <p class="text-center font-mono text-[0.62rem] text-muted">
+                {SITE_CONFIG.contact.whatsappPlaceholderLabel}
+              </p>
+            </div>
+          </div>
+
+          <!-- Prefilled Message Preview -->
+          <div class="border border-navy/15 bg-navy p-6 text-ivory">
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-mono text-[0.64rem] tracking-[0.16em] text-gold uppercase">
+                Prefilled WhatsApp Message
+              </span>
+              <ShieldCheck class="h-4 w-4 text-gold/80" aria-hidden="true" />
+            </div>
+            <pre class="mt-3 overflow-x-auto whitespace-pre-wrap font-mono text-[0.7rem] leading-relaxed text-ivory/80">{waMessage}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Detailed Overview, Technical Specifications & Features -->
+  <section class="border-b border-hairline bg-alabaster py-14 sm:py-18">
+    <div class="asaa-container">
+      <div class="grid gap-12 lg:grid-cols-12">
+        <!-- Description & Features -->
+        <div class="lg:col-span-5">
+          <div class="flex items-center gap-3">
+            <span class="asaa-rule-gold" aria-hidden="true"></span>
+            <p class="asaa-eyebrow text-gold-ink">Vehicle Overview</p>
+          </div>
+          <h2 class="mt-4 font-display text-3xl text-navy">About This Listing</h2>
+          <p class="mt-5 text-base leading-relaxed text-slate">
+            {vehicle.description}
+          </p>
+
+          <h3 class="mt-10 font-mono text-[0.7rem] font-medium tracking-[0.18em] text-gold-ink uppercase">
+            Key Highlighted Features
+          </h3>
+          <ul class="mt-4 grid gap-3 border-t border-hairline pt-5">
+            {
+              vehicle.features.map((feature) => (
+                <li class="flex items-start gap-3 text-sm text-charcoal">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 bg-gold-ink" aria-hidden="true"></span>
+                  <span>{feature}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <!-- Complete Specifications Table -->
+        <div class="lg:col-span-7">
+          <div class="flex items-center gap-3">
+            <span class="asaa-rule-gold" aria-hidden="true"></span>
+            <p class="asaa-eyebrow text-gold-ink">Technical Data</p>
+          </div>
+          <h2 class="mt-4 font-display text-3xl text-navy">Full Specifications</h2>
+
+          <dl class="mt-6 grid border-y border-hairline sm:grid-cols-2">
+            {
+              specRows.map((row) => (
+                <div class="flex items-baseline justify-between gap-4 border-b border-hairline/75 py-4 pr-0 sm:odd:pr-8 sm:even:pl-8">
+                  <dt class="spec-label">{row.label}</dt>
+                  <dd class="text-right text-sm font-semibold text-charcoal tabular-nums">
+                    {row.value}
+                  </dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Vehicles -->
+  <section class="bg-ivory py-14 sm:py-18">
+    <div class="asaa-container">
+      <div class="mb-9 flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-6">
+        <div>
+          <p class="asaa-eyebrow text-gold-ink">Further Exploration</p>
+          <h2 class="mt-2 font-display text-3xl text-navy">Related Vehicles</h2>
+        </div>
+        <a
+          href="/vehicles"
+          class="font-mono text-[0.68rem] font-medium tracking-[0.16em] text-navy uppercase underline-offset-4 hover:text-gold-ink hover:underline"
+        >
+          View All {DEMO_VEHICLES.length} Listings &rarr;
+        </a>
+      </div>
+
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {relatedVehicles.map((rel) => <VehicleCard vehicle={rel} showFilterAttrs={false} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const btn = document.getElementById('detail-copy-wa');
+  const label = document.getElementById('detail-copy-label');
+  const copyIcon = document.getElementById('detail-copy-icon');
+  const copiedIcon = document.getElementById('detail-copied-icon');
+
+  btn?.addEventListener('click', async () => {
+    const msg = btn.getAttribute('data-copy-msg') || '';
+    try {
+      await navigator.clipboard.writeText(msg);
+      if (label) label.textContent = 'WhatsApp Message Copied';
+      copyIcon?.classList.add('hidden');
+      copiedIcon?.classList.remove('hidden');
+      window.setTimeout(() => {
+        if (label) label.textContent = 'Copy WhatsApp Enquiry';
+        copyIcon?.classList.remove('hidden');
+        copiedIcon?.classList.add('hidden');
+      }, 2400);
+    } catch {
+      window.prompt('Copy this WhatsApp enquiry message:', msg);
+    }
+  });
+</script>

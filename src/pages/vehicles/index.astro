@@ -1,0 +1,480 @@
+---
+import { Info, RotateCcw, Search, SlidersHorizontal, X } from '@lucide/astro';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import VehicleCard from '@components/VehicleCard.astro';
+import {
+  DEMO_VEHICLES,
+  UNIQUE_BODY_TYPES,
+  UNIQUE_CONDITIONS,
+  UNIQUE_FUEL_TYPES,
+  UNIQUE_MAKES,
+  UNIQUE_TRANSMISSIONS,
+  UNIQUE_YEARS,
+} from '@data/demo-vehicles';
+
+const modelsByMake: Record<string, string[]> = {};
+for (const v of DEMO_VEHICLES) {
+  if (!modelsByMake[v.make]) modelsByMake[v.make] = [];
+  if (!modelsByMake[v.make].includes(v.model)) {
+    modelsByMake[v.make].push(v.model);
+  }
+}
+---
+
+<BaseLayout
+  title="Browse Vehicles"
+  description="Browse the ASAA MOTORS demonstration vehicle inventory. Filter sample SUVs, sedans, crossovers, and luxury vehicles by make, model, year, price, fuel type, and transmission."
+  activePath="/vehicles"
+>
+  <!-- Editorial Page Header -->
+  <section class="relative overflow-hidden border-b border-gold/20 bg-navy text-ivory">
+    <div
+      class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_80%_20%,rgba(212,175,55,0.12),transparent_55%)]"
+      aria-hidden="true"
+    ></div>
+    <div class="asaa-container relative py-14 sm:py-18">
+      <nav aria-label="Breadcrumb" class="mb-5 font-mono text-[0.68rem] tracking-[0.16em] text-ivory/60 uppercase">
+        <a href="/" class="transition-colors hover:text-gold">Home</a>
+        <span class="mx-2 text-ivory/35">/</span>
+        <span class="text-gold">Browse Vehicles</span>
+      </nav>
+      <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div class="max-w-2xl">
+          <h1 class="font-display text-[length:var(--text-display-lg)] leading-[1.08] text-ivory">
+            Digital Showroom Inventory
+          </h1>
+          <p class="mt-4 text-base leading-relaxed text-ivory/76">
+            Explore our curated demonstration collection across luxury SUVs, executive sedans,
+            crossovers, and family vehicles. All prices and specifications are illustrative sample data.
+          </p>
+        </div>
+        <div class="inline-flex shrink-0 items-center gap-2.5 border border-gold/35 bg-gold/10 px-4 py-2.5 font-mono text-[0.68rem] tracking-[0.14em] text-gold uppercase">
+          <Info class="h-4 w-4 shrink-0" aria-hidden="true" />
+          Demonstration Inventory · {DEMO_VEHICLES.length} Listings
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Filter + Listing Workspace -->
+  <section class="bg-ivory py-10 sm:py-14">
+    <div class="asaa-container">
+      <!-- Top Controls Bar (Search + Mobile Filter Toggle + Sort) -->
+      <div class="mb-8 flex flex-col gap-4 border border-hairline bg-alabaster p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
+        <div class="relative flex-1 lg:max-w-md">
+          <Search
+            class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted"
+            aria-hidden="true"
+          />
+          <input
+            type="search"
+            id="inv-search"
+            placeholder="Search make, model, trim, colour, fuel..."
+            aria-label="Search vehicles"
+            class="asaa-input py-2.5 pl-10 text-sm"
+          />
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 sm:justify-end">
+          <button
+            type="button"
+            id="inv-mobile-filter-toggle"
+            aria-expanded="false"
+            aria-controls="inv-filter-sidebar"
+            class="inline-flex items-center gap-2 border border-navy px-4 py-2.5 font-mono text-[0.68rem] font-medium tracking-[0.14em] text-navy uppercase transition-colors hover:bg-navy hover:text-ivory lg:hidden"
+          >
+            <SlidersHorizontal class="h-3.5 w-3.5" aria-hidden="true" />
+            Filters
+          </button>
+
+          <p class="font-mono text-xs text-slate" aria-live="polite">
+            <strong id="inv-count" class="font-semibold text-navy">{DEMO_VEHICLES.length}</strong>
+            of {DEMO_VEHICLES.length} vehicles
+          </p>
+
+          <div class="flex items-center gap-2">
+            <label for="inv-sort" class="spec-label hidden sm:inline">Sort</label>
+            <select id="inv-sort" class="asaa-input w-auto py-2 pr-8 text-xs font-semibold">
+              <option value="featured">Featured First</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="year-desc">Year: Newest First</option>
+              <option value="mileage-asc">Mileage: Lowest First</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid gap-8 lg:grid-cols-12">
+        <!-- Sticky Filter Sidebar -->
+        <aside
+          id="inv-filter-sidebar"
+          class="hidden border border-hairline bg-alabaster p-6 lg:col-span-3 lg:block lg:self-start lg:sticky lg:top-24"
+          aria-label="Vehicle inventory filters"
+        >
+          <div class="flex items-center justify-between border-b border-hairline pb-4">
+            <div class="flex items-center gap-2">
+              <SlidersHorizontal class="h-4 w-4 text-gold-ink" aria-hidden="true" />
+              <h2 class="font-sans text-xs font-bold tracking-[0.16em] text-navy uppercase">
+                Refine Selection
+              </h2>
+            </div>
+            <button
+              type="button"
+              id="inv-filter-close"
+              aria-label="Close filters"
+              class="inline-flex h-8 w-8 items-center justify-center border border-hairline text-slate lg:hidden"
+            >
+              <X class="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+
+          <form id="inv-filter-form" class="mt-5 space-y-5">
+            <!-- Make -->
+            <div>
+              <label for="inv-make" class="spec-label mb-1.5 block">Make</label>
+              <select id="inv-make" name="make" class="asaa-input py-2 text-sm">
+                <option value="">All Makes</option>
+                {UNIQUE_MAKES.map((m) => <option value={m}>{m}</option>)}
+              </select>
+            </div>
+
+            <!-- Model (cascades by Make) -->
+            <div>
+              <label for="inv-model" class="spec-label mb-1.5 block">Model</label>
+              <select id="inv-model" name="model" class="asaa-input py-2 text-sm">
+                <option value="">All Models</option>
+                {
+                  DEMO_VEHICLES.map((v) => (
+                    <option value={v.model} data-make={v.make}>
+                      {v.model}
+                    </option>
+                  ))
+                }
+              </select>
+            </div>
+
+            <!-- Body Type -->
+            <div>
+              <label for="inv-body" class="spec-label mb-1.5 block">Category / Body</label>
+              <select id="inv-body" name="body" class="asaa-input py-2 text-sm">
+                <option value="">All Categories</option>
+                {UNIQUE_BODY_TYPES.map((b) => <option value={b}>{b}</option>)}
+              </select>
+            </div>
+
+            <!-- Min / Max Price -->
+            <div>
+              <p class="spec-label mb-1.5">Price Range (USD Demo)</p>
+              <div class="grid grid-cols-2 gap-2.5">
+                <input
+                  type="number"
+                  id="inv-min-price"
+                  name="minPrice"
+                  placeholder="Min"
+                  min="0"
+                  step="5000"
+                  aria-label="Minimum price"
+                  class="asaa-input py-2 text-sm"
+                />
+                <input
+                  type="number"
+                  id="inv-max-price"
+                  name="maxPrice"
+                  placeholder="Max"
+                  min="0"
+                  step="5000"
+                  aria-label="Maximum price"
+                  class="asaa-input py-2 text-sm"
+                />
+              </div>
+            </div>
+
+            <!-- Year -->
+            <div>
+              <label for="inv-year" class="spec-label mb-1.5 block">Year</label>
+              <select id="inv-year" name="year" class="asaa-input py-2 text-sm">
+                <option value="">Any Year</option>
+                {UNIQUE_YEARS.map((y) => <option value={String(y)}>{y}</option>)}
+              </select>
+            </div>
+
+            <!-- Condition -->
+            <div>
+              <label for="inv-condition" class="spec-label mb-1.5 block">Condition</label>
+              <select id="inv-condition" name="condition" class="asaa-input py-2 text-sm">
+                <option value="">Any Condition</option>
+                {UNIQUE_CONDITIONS.map((c) => <option value={c}>{c}</option>)}
+              </select>
+            </div>
+
+            <!-- Transmission -->
+            <div>
+              <label for="inv-transmission" class="spec-label mb-1.5 block">Transmission</label>
+              <select id="inv-transmission" name="transmission" class="asaa-input py-2 text-sm">
+                <option value="">Any Transmission</option>
+                {UNIQUE_TRANSMISSIONS.map((t) => <option value={t}>{t}</option>)}
+              </select>
+            </div>
+
+            <!-- Fuel Type -->
+            <div>
+              <label for="inv-fuel" class="spec-label mb-1.5 block">Fuel Type</label>
+              <select id="inv-fuel" name="fuel" class="asaa-input py-2 text-sm">
+                <option value="">Any Fuel Type</option>
+                {UNIQUE_FUEL_TYPES.map((f) => <option value={f}>{f}</option>)}
+              </select>
+            </div>
+
+            <div class="border-t border-hairline pt-4">
+              <button
+                type="button"
+                id="inv-reset-btn"
+                class="inline-flex w-full items-center justify-center gap-2 border border-hairline py-2.5 font-mono text-[0.68rem] font-medium tracking-[0.14em] text-slate uppercase transition-colors hover:border-navy hover:text-navy"
+              >
+                <RotateCcw class="h-3.5 w-3.5" aria-hidden="true" />
+                Reset All Filters
+              </button>
+            </div>
+          </form>
+        </aside>
+
+        <!-- Listings Column -->
+        <div class="lg:col-span-9">
+          <!-- Active Filter Summary Chips -->
+          <div id="inv-active-chips" hidden class="mb-5 flex flex-wrap items-center gap-2"></div>
+
+          <div
+            id="inv-grid"
+            class="grid gap-6 sm:grid-cols-2 xl:grid-cols-3"
+          >
+            {DEMO_VEHICLES.map((vehicle) => <VehicleCard vehicle={vehicle} />)}
+          </div>
+
+          <!-- Empty State -->
+          <div
+            id="inv-empty"
+            hidden
+            class="border border-hairline bg-alabaster px-6 py-20 text-center"
+          >
+            <Search class="mx-auto h-9 w-9 text-muted" aria-hidden="true" />
+            <h2 class="mt-5 font-display text-3xl text-navy">No vehicles match your filters</h2>
+            <p class="mx-auto mt-3 max-w-md text-sm leading-relaxed text-slate">
+              Adjust your search keywords, price range, or body-style filters to explore
+              other demonstration listings.
+            </p>
+            <button type="button" id="inv-empty-reset" class="btn-secondary-light mt-7">
+              Clear All Filters
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script define:vars={{ modelsByMake }}>
+  const sidebar = document.getElementById('inv-filter-sidebar');
+  const mobileToggle = document.getElementById('inv-mobile-filter-toggle');
+  const mobileClose = document.getElementById('inv-filter-close');
+
+  const form = document.getElementById('inv-filter-form');
+  const searchInput = document.getElementById('inv-search');
+  const sortSelect = document.getElementById('inv-sort');
+  const makeSelect = document.getElementById('inv-make');
+  const modelSelect = document.getElementById('inv-model');
+  const bodySelect = document.getElementById('inv-body');
+  const minPriceInput = document.getElementById('inv-min-price');
+  const maxPriceInput = document.getElementById('inv-max-price');
+  const yearSelect = document.getElementById('inv-year');
+  const conditionSelect = document.getElementById('inv-condition');
+  const transmissionSelect = document.getElementById('inv-transmission');
+  const fuelSelect = document.getElementById('inv-fuel');
+
+  const grid = document.getElementById('inv-grid');
+  const countEl = document.getElementById('inv-count');
+  const emptyEl = document.getElementById('inv-empty');
+  const chipsEl = document.getElementById('inv-active-chips');
+
+  const cards = Array.from(document.querySelectorAll('[data-inventory-card]'));
+
+  function syncModelsForMake() {
+    if (!(makeSelect instanceof HTMLSelectElement) || !(modelSelect instanceof HTMLSelectElement)) return;
+    const make = makeSelect.value;
+    const currentModel = modelSelect.value;
+    Array.from(modelSelect.options).forEach((opt) => {
+      if (!opt.value) return;
+      const optMake = opt.getAttribute('data-make');
+      const show = !make || optMake === make;
+      opt.hidden = !show;
+      opt.disabled = !show;
+    });
+    if (make && currentModel && !(modelsByMake[make] || []).includes(currentModel)) {
+      modelSelect.value = '';
+    }
+  }
+
+  function renderChips(active) {
+    if (!chipsEl) return;
+    if (active.length === 0) {
+      chipsEl.hidden = true;
+      chipsEl.innerHTML = '';
+      return;
+    }
+    chipsEl.hidden = false;
+    chipsEl.innerHTML = active
+      .map(
+        (item) =>
+          `<span class="inline-flex items-center gap-1.5 border border-gold-ink/40 bg-gold/10 px-2.5 py-1 font-mono text-[0.65rem] text-navy uppercase">${item.label}: <strong>${item.value}</strong></span>`,
+      )
+      .join('');
+  }
+
+  function applyFiltersAndSort() {
+    const q = (searchInput instanceof HTMLInputElement ? searchInput.value : '').trim().toLowerCase();
+    const make = makeSelect instanceof HTMLSelectElement ? makeSelect.value : '';
+    const model = modelSelect instanceof HTMLSelectElement ? modelSelect.value : '';
+    const body = bodySelect instanceof HTMLSelectElement ? bodySelect.value : '';
+    const year = yearSelect instanceof HTMLSelectElement ? yearSelect.value : '';
+    const condition = conditionSelect instanceof HTMLSelectElement ? conditionSelect.value : '';
+    const transmission = transmissionSelect instanceof HTMLSelectElement ? transmissionSelect.value : '';
+    const fuel = fuelSelect instanceof HTMLSelectElement ? fuelSelect.value : '';
+    const minPriceVal = minPriceInput instanceof HTMLInputElement && minPriceInput.value ? Number(minPriceInput.value) : 0;
+    const maxPriceVal = maxPriceInput instanceof HTMLInputElement && maxPriceInput.value ? Number(maxPriceInput.value) : Infinity;
+    const sortBy = sortSelect instanceof HTMLSelectElement ? sortSelect.value : 'featured';
+
+    const active = [];
+    if (q) active.push({ label: 'Search', value: q });
+    if (make) active.push({ label: 'Make', value: make });
+    if (model) active.push({ label: 'Model', value: model });
+    if (body) active.push({ label: 'Category', value: body });
+    if (minPriceVal > 0) active.push({ label: 'Min', value: `$${minPriceVal.toLocaleString()}` });
+    if (Number.isFinite(maxPriceVal)) active.push({ label: 'Max', value: `$${maxPriceVal.toLocaleString()}` });
+    if (year) active.push({ label: 'Year', value: year });
+    if (condition) active.push({ label: 'Condition', value: condition });
+    if (transmission) active.push({ label: 'Trans', value: transmission });
+    if (fuel) active.push({ label: 'Fuel', value: fuel });
+    renderChips(active);
+
+    const visible = [];
+    for (const card of cards) {
+      const cSearch = card.getAttribute('data-search') || '';
+      const cMake = card.getAttribute('data-make') || '';
+      const cModel = card.getAttribute('data-model') || '';
+      const cBody = card.getAttribute('data-body') || '';
+      const cYear = card.getAttribute('data-year') || '';
+      const cCond = card.getAttribute('data-condition') || '';
+      const cTrans = card.getAttribute('data-transmission') || '';
+      const cFuel = card.getAttribute('data-fuel') || '';
+      const cPrice = Number(card.getAttribute('data-price') || '0');
+
+      const match =
+        (!q || cSearch.includes(q)) &&
+        (!make || cMake === make) &&
+        (!model || cModel === model) &&
+        (!body || cBody === body) &&
+        (!year || cYear === year) &&
+        (!condition || cCond === condition) &&
+        (!transmission || cTrans === transmission) &&
+        (!fuel || cFuel === fuel) &&
+        cPrice >= minPriceVal &&
+        cPrice <= maxPriceVal;
+
+      card.classList.toggle('hidden', !match);
+      if (match) visible.push(card);
+    }
+
+    // Sort DOM order cleanly
+    if (grid) {
+      const sorted = [...visible].sort((a, b) => {
+        const pA = Number(a.getAttribute('data-price') || '0');
+        const pB = Number(b.getAttribute('data-price') || '0');
+        const yA = Number(a.getAttribute('data-year') || '0');
+        const yB = Number(b.getAttribute('data-year') || '0');
+        const mA = Number(a.getAttribute('data-mileage') || '0');
+        const mB = Number(b.getAttribute('data-mileage') || '0');
+        const fA = Number(a.getAttribute('data-featured') || '0');
+        const fB = Number(b.getAttribute('data-featured') || '0');
+
+        switch (sortBy) {
+          case 'price-asc':
+            return pA - pB;
+          case 'price-desc':
+            return pB - pA;
+          case 'year-desc':
+            return yB - yA || pB - pA;
+          case 'mileage-asc':
+            return mA - mB;
+          default:
+            return fB - fA || yB - yA;
+        }
+      });
+      sorted.forEach((node) => grid.appendChild(node));
+    }
+
+    if (countEl) countEl.textContent = String(visible.length);
+    if (emptyEl) emptyEl.hidden = visible.length > 0;
+  }
+
+  function hydrateFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    if (searchInput instanceof HTMLInputElement && params.get('q')) searchInput.value = params.get('q') || '';
+    if (makeSelect instanceof HTMLSelectElement && params.get('make')) makeSelect.value = params.get('make') || '';
+    syncModelsForMake();
+    if (modelSelect instanceof HTMLSelectElement && params.get('model')) modelSelect.value = params.get('model') || '';
+    if (bodySelect instanceof HTMLSelectElement && params.get('body')) bodySelect.value = params.get('body') || '';
+    if (yearSelect instanceof HTMLSelectElement && params.get('year')) yearSelect.value = params.get('year') || '';
+    if (conditionSelect instanceof HTMLSelectElement && params.get('condition')) conditionSelect.value = params.get('condition') || '';
+    if (transmissionSelect instanceof HTMLSelectElement && params.get('transmission')) transmissionSelect.value = params.get('transmission') || '';
+    if (fuelSelect instanceof HTMLSelectElement && params.get('fuel')) fuelSelect.value = params.get('fuel') || '';
+
+    const priceRange = params.get('price');
+    if (priceRange && priceRange.includes('-')) {
+      const [min, max] = priceRange.split('-');
+      if (minPriceInput instanceof HTMLInputElement && Number(min) > 0) minPriceInput.value = min;
+      if (maxPriceInput instanceof HTMLInputElement && Number(max) < 9000000) maxPriceInput.value = max;
+    }
+    if (minPriceInput instanceof HTMLInputElement && params.get('minPrice')) minPriceInput.value = params.get('minPrice') || '';
+    if (maxPriceInput instanceof HTMLInputElement && params.get('maxPrice')) maxPriceInput.value = params.get('maxPrice') || '';
+  }
+
+  function resetAll() {
+    if (form instanceof HTMLFormElement) form.reset();
+    if (searchInput instanceof HTMLInputElement) searchInput.value = '';
+    if (sortSelect instanceof HTMLSelectElement) sortSelect.value = 'featured';
+    syncModelsForMake();
+    history.replaceState({}, '', '/vehicles');
+    applyFiltersAndSort();
+  }
+
+  makeSelect?.addEventListener('change', () => {
+    syncModelsForMake();
+    applyFiltersAndSort();
+  });
+
+  [modelSelect, bodySelect, yearSelect, conditionSelect, transmissionSelect, fuelSelect, sortSelect].forEach((el) => {
+    el?.addEventListener('change', applyFiltersAndSort);
+  });
+
+  [searchInput, minPriceInput, maxPriceInput].forEach((el) => {
+    el?.addEventListener('input', applyFiltersAndSort);
+  });
+
+  document.getElementById('inv-reset-btn')?.addEventListener('click', resetAll);
+  document.getElementById('inv-empty-reset')?.addEventListener('click', resetAll);
+
+  // Mobile sidebar drawer toggle
+  mobileToggle?.addEventListener('click', () => {
+    const isHidden = sidebar?.classList.contains('hidden');
+    sidebar?.classList.toggle('hidden', !isHidden);
+    mobileToggle.setAttribute('aria-expanded', String(Boolean(isHidden)));
+  });
+
+  mobileClose?.addEventListener('click', () => {
+    sidebar?.classList.add('hidden');
+    mobileToggle?.setAttribute('aria-expanded', 'false');
+  });
+
+  hydrateFromUrl();
+  applyFiltersAndSort();
+</script>

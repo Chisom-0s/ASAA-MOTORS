@@ -1,15 +1,15 @@
 import type { Vehicle } from '@data/vehicles';
 
 /**
- * ASAA MOTORS — Demonstration Vehicle Inventory (Phase 2 Sample Data)
+ * ASAA MOTORS — Demonstration Vehicle Inventory (Phase 3 — 10 Sample Vehicles)
  *
  * IMPORTANT: All listings, specifications, and prices below are illustrative
- * demonstration records created for layout and interaction preview ONLY.
- * They do NOT represent actual inventory owned or offered by ASAA MOTORS.
+ * demonstration records created for layout, filtering, and detail-page preview
+ * ONLY. They do NOT represent actual inventory owned or offered by ASAA MOTORS.
  *
- * Every listing uses a unique, locally bundled editorial photograph in
- * `public/images/` to guarantee zero broken links during presentation.
- * Phase 3 will expand this catalog to 8–12 vehicles with dedicated detail pages.
+ * Every listing references a unique, locally bundled high-resolution image in
+ * `public/images/`. In a future production phase this module can be swapped
+ * cleanly for a database or API repository without refactoring UI components.
  */
 
 export const DEMO_VEHICLES: Vehicle[] = [
@@ -25,8 +25,9 @@ export const DEMO_VEHICLES: Vehicle[] = [
     condition: 'New',
     availability: 'Available',
     featured: true,
-    latestArrival: true,
-    summary: 'Flagship executive saloon pairing poised obsidian proportions with warm brass-accented refinement.',
+    latestArrival: false,
+    summary:
+      'Flagship executive saloon pairing poised obsidian proportions with warm brass-accented refinement.',
     description:
       'Demonstration listing showcasing flagship luxury saloon presentation. Quiet cabin acoustics, expressive low-slung proportions, and modern driver-assistance architecture define this sample configuration.',
     features: [
@@ -51,7 +52,7 @@ export const DEMO_VEHICLES: Vehicle[] = [
     images: [
       {
         src: '/images/veh-mercedes-sclass.jpg',
-        alt: '2024 Mercedes-Benz S 580 demonstration sedan photographed on dark basalt studio floor',
+        alt: '2024 Mercedes-Benz S 580 demonstration sedan on dark basalt studio floor',
         width: 1408,
         height: 792,
       },
@@ -71,7 +72,8 @@ export const DEMO_VEHICLES: Vehicle[] = [
     availability: 'Available',
     featured: true,
     latestArrival: true,
-    summary: 'Commanding twin-turbo V6 luxury SUV engineered for confident urban and highway composure.',
+    summary:
+      'Commanding twin-turbo V6 luxury SUV engineered for confident urban and highway composure.',
     description:
       'Demonstration listing highlighting architectural full-size SUV versatility with quiet cabin polish, durable body-on-frame architecture, and multi-terrain capability.',
     features: [
@@ -116,7 +118,8 @@ export const DEMO_VEHICLES: Vehicle[] = [
     availability: 'Available',
     featured: true,
     latestArrival: true,
-    summary: 'Driver-focused luxury SUV coupe combining sculpted midnight bodywork with everyday utility.',
+    summary:
+      'Driver-focused luxury SUV coupe combining sculpted midnight bodywork with everyday utility.',
     description:
       'Demonstration listing presenting a dynamic luxury crossover silhouette. Balanced steering precision, fastback roofline geometry, and crisp cockpit ergonomics.',
     features: [
@@ -150,6 +153,248 @@ export const DEMO_VEHICLES: Vehicle[] = [
   },
   {
     id: 'demo-004',
+    slug: '2024-bmw-m850i-xdrive-coupe',
+    make: 'BMW',
+    model: 'M850i',
+    trim: 'xDrive Gran Coupe',
+    year: 2024,
+    price: 118500,
+    currency: 'USD',
+    condition: 'New',
+    availability: 'Available',
+    featured: false,
+    latestArrival: true,
+    summary:
+      'Sculpted grand touring coupe uniting deep twilight finish with effortless twin-turbo V8 poise.',
+    description:
+      'Demonstration listing showcasing flagship two-door grand touring presence. Low-slung stance, sweeping hood proportions, and refined driver-centric interior layout.',
+    features: [
+      'Adaptive M suspension & rear-wheel steering',
+      'Laserlight headlamp architecture',
+      'Merino leather sport seating',
+      'Harman-class premium surround audio',
+      'Head-up display with navigation guidance',
+      'Surround-view parking cameras',
+    ],
+    specs: {
+      mileageKm: 280,
+      engineCapacity: '4.4L Twin-Turbo V8',
+      transmission: 'Automatic',
+      fuelType: 'Petrol',
+      bodyType: 'Coupe',
+      exteriorColor: 'Tanzanite Midnight Blue',
+      interiorColor: 'Black Merino Leather',
+      drivetrain: 'AWD',
+      seating: 4,
+    },
+    images: [
+      {
+        src: '/images/hero-coupe.jpg',
+        alt: '2024 BMW M850i demonstration coupe outside modern twilight glass pavilion',
+        width: 1408,
+        height: 792,
+      },
+    ],
+    isDemonstration: true,
+  },
+  {
+    id: 'demo-005',
+    slug: '2023-land-rover-range-rover-sv',
+    make: 'Land Rover',
+    model: 'Range Rover SV',
+    trim: 'P530 AWD',
+    year: 2023,
+    price: 174000,
+    currency: 'USD',
+    condition: 'Foreign Used',
+    availability: 'Available',
+    featured: false,
+    latestArrival: true,
+    summary:
+      'Architectural British flagship SUV featuring serene proportions, floating roofline, and bespoke presence.',
+    description:
+      'Demonstration listing representing the pinnacle full-size luxury SUV segment. Minimalist flush glazing, calm long-distance ride quality, and commanding elevated visibility.',
+    features: [
+      'Electronic air suspension with dynamic response',
+      'Sliding panoramic roof',
+      'Four-zone automatic climate control',
+      'Executive rear seating configuration',
+      'Flush deployable door handles',
+      '360-degree terrain & parking camera system',
+    ],
+    specs: {
+      mileageKm: 14200,
+      engineCapacity: '4.4L Twin-Turbo V8',
+      transmission: 'Automatic',
+      fuelType: 'Petrol',
+      bodyType: 'Luxury',
+      exteriorColor: 'Pearl Silver Metallic',
+      interiorColor: 'Ebony Semi-Aniline Leather',
+      drivetrain: 'AWD',
+      seating: 5,
+    },
+    images: [
+      {
+        src: '/images/veh-range-rover.jpg',
+        alt: '2023 Land Rover Range Rover SV demonstration luxury SUV — front three-quarter angle',
+        width: 1920,
+        height: 980,
+      },
+      {
+        src: '/images/veh-range-rover-rear.jpg',
+        alt: '2023 Land Rover Range Rover SV demonstration luxury SUV — rear three-quarter angle',
+        width: 1920,
+        height: 980,
+      },
+    ],
+    isDemonstration: true,
+  },
+  {
+    id: 'demo-006',
+    slug: '2024-toyota-land-cruiser-300-zx',
+    make: 'Toyota',
+    model: 'Land Cruiser 300',
+    trim: '3.3 ZX Twin-Turbo',
+    year: 2024,
+    price: 98500,
+    currency: 'USD',
+    condition: 'New',
+    availability: 'Available',
+    featured: false,
+    latestArrival: true,
+    summary:
+      'Dependable twin-turbo diesel flagship SUV blending timeless durability with modern cabin comfort.',
+    description:
+      'Demonstration listing showcasing full-size diesel SUV capability. Built on a modern high-rigidity platform offering refined highway manners and proven multi-terrain confidence.',
+    features: [
+      'Full-time 4WD with locking differentials',
+      'Multi-terrain camera monitor',
+      'Refrigerated center cool box',
+      'Ventilated front & second-row seating',
+      'Power tailgate with hands-free sensor',
+      'Adaptive cruise & lane-tracing assist',
+    ],
+    specs: {
+      mileageKm: 310,
+      engineCapacity: '3.3L Twin-Turbo V6 Diesel',
+      transmission: 'Automatic',
+      fuelType: 'Diesel',
+      bodyType: 'SUV',
+      exteriorColor: 'Precious White Pearl',
+      interiorColor: 'Dark Chestnut Leather',
+      drivetrain: '4WD',
+      seating: 7,
+    },
+    images: [
+      {
+        src: '/images/veh-land-cruiser.jpg',
+        alt: '2024 Toyota Land Cruiser 300 ZX demonstration SUV in white pearl',
+        width: 1920,
+        height: 1360,
+      },
+    ],
+    isDemonstration: true,
+  },
+  {
+    id: 'demo-007',
+    slug: '2024-lexus-rx-350h-luxury',
+    make: 'Lexus',
+    model: 'RX 350h',
+    trim: 'Luxury Hybrid',
+    year: 2024,
+    price: 67800,
+    currency: 'USD',
+    condition: 'Certified Pre-Owned',
+    availability: 'Available',
+    featured: false,
+    latestArrival: false,
+    summary:
+      'Refined mid-size hybrid crossover uniting sharp exterior geometry with hushed daily efficiency.',
+    description:
+      'Demonstration listing tailored to modern hybrid crossover shoppers. Delivers calm electric-assisted responsiveness, intuitive cockpit controls, and understated craftsmanship.',
+    features: [
+      'Self-charging hybrid powertrain',
+      '14-inch central multimedia touchscreen',
+      'Heated & ventilated front seating',
+      'Power rear liftgate',
+      'Blind-spot monitor & rear cross-traffic alert',
+      'Tri-zone climate control',
+    ],
+    specs: {
+      mileageKm: 6400,
+      engineCapacity: '2.5L Inline-4 Hybrid',
+      transmission: 'CVT',
+      fuelType: 'Hybrid',
+      bodyType: 'Crossover',
+      exteriorColor: 'Graphite Black Glass',
+      interiorColor: 'Charcoal Leather',
+      drivetrain: 'AWD',
+      seating: 5,
+    },
+    images: [
+      {
+        src: '/images/veh-lexus-rx.jpg',
+        alt: '2024 Lexus RX 350h demonstration hybrid crossover — front three-quarter angle',
+        width: 1920,
+        height: 980,
+      },
+      {
+        src: '/images/veh-lexus-rx-rear.jpg',
+        alt: '2024 Lexus RX 350h demonstration hybrid crossover — rear three-quarter angle',
+        width: 1920,
+        height: 980,
+      },
+    ],
+    isDemonstration: true,
+  },
+  {
+    id: 'demo-008',
+    slug: '2023-mercedes-benz-gle-300d',
+    make: 'Mercedes-Benz',
+    model: 'GLE 300d',
+    trim: '4MATIC AMG Dynamic',
+    year: 2023,
+    price: 82400,
+    currency: 'USD',
+    condition: 'Foreign Used',
+    availability: 'Available',
+    featured: false,
+    latestArrival: false,
+    summary:
+      'Spacious diesel family SUV pairing muscular AMG-styled proportions with long-range efficiency.',
+    description:
+      'Demonstration listing illustrating mid-to-large family SUV versatility. Balanced luggage space, composed cabin refinement, and confident all-weather traction.',
+    features: [
+      'Dual widescreen digital cockpit',
+      'Aluminum illuminated running boards',
+      'Panoramic sliding sunroof',
+      'Active parking assist with 360° camera',
+      'Power adjustable memory seating',
+      'LED high-performance headlamps',
+    ],
+    specs: {
+      mileageKm: 19800,
+      engineCapacity: '2.0L Turbo Diesel Mild-Hybrid',
+      transmission: 'Automatic',
+      fuelType: 'Diesel',
+      bodyType: 'Family',
+      exteriorColor: 'Obsidian Black',
+      interiorColor: 'Black Artico Leather',
+      drivetrain: 'AWD',
+      seating: 5,
+    },
+    images: [
+      {
+        src: '/images/veh-mercedes-gle.jpg',
+        alt: '2023 Mercedes-Benz GLE 300d 4MATIC demonstration SUV on showroom display',
+        width: 1920,
+        height: 1080,
+      },
+    ],
+    isDemonstration: true,
+  },
+  {
+    id: 'demo-009',
     slug: '2023-volvo-xc60-ultimate',
     make: 'Volvo',
     model: 'XC60',
@@ -160,8 +405,9 @@ export const DEMO_VEHICLES: Vehicle[] = [
     condition: 'Foreign Used',
     availability: 'Available',
     featured: false,
-    latestArrival: true,
-    summary: 'Scandinavian luxury family SUV balancing calm cabin ergonomics, safety, and daily practicality.',
+    latestArrival: false,
+    summary:
+      'Scandinavian luxury family SUV balancing calm cabin ergonomics, safety, and daily practicality.',
     description:
       'Demonstration listing for the mid-size family SUV segment, featuring understated European styling, generous cargo versatility, and composed touring manners.',
     features: [
@@ -194,7 +440,7 @@ export const DEMO_VEHICLES: Vehicle[] = [
     isDemonstration: true,
   },
   {
-    id: 'demo-005',
+    id: 'demo-010',
     slug: '2023-audi-a8-l-55-tfsi',
     make: 'Audi',
     model: 'A8 L',
@@ -205,8 +451,9 @@ export const DEMO_VEHICLES: Vehicle[] = [
     condition: 'Certified Pre-Owned',
     availability: 'Reserved',
     featured: false,
-    latestArrival: true,
-    summary: 'Understated executive sedan highlighting clean horizontal proportions and quiet refinement.',
+    latestArrival: false,
+    summary:
+      'Understated executive sedan highlighting clean horizontal proportions and quiet refinement.',
     description:
       'Demonstration listing illustrating a reserved vehicle status state. Long-wheelbase comfort, crisp liquid-silver styling, and smooth all-wheel-drive stability.',
     features: [
@@ -247,3 +494,5 @@ export const UNIQUE_MAKES = Array.from(new Set(DEMO_VEHICLES.map((v) => v.make))
 export const UNIQUE_YEARS = Array.from(new Set(DEMO_VEHICLES.map((v) => v.year))).sort((a, b) => b - a);
 export const UNIQUE_CONDITIONS = Array.from(new Set(DEMO_VEHICLES.map((v) => v.condition)));
 export const UNIQUE_TRANSMISSIONS = Array.from(new Set(DEMO_VEHICLES.map((v) => v.specs.transmission)));
+export const UNIQUE_FUEL_TYPES = Array.from(new Set(DEMO_VEHICLES.map((v) => v.specs.fuelType)));
+export const UNIQUE_BODY_TYPES = Array.from(new Set(DEMO_VEHICLES.map((v) => v.specs.bodyType)));

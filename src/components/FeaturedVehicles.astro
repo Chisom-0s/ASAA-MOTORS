@@ -98,14 +98,13 @@ const [flagship, ...secondary] = FEATURED_VEHICLES;
                   {formatCurrency(flagship.price, flagship.currency)}
                 </p>
               </div>
-              <button
-                type="button"
-                data-quick-view={flagship.id}
+              <a
+                href={`/vehicles/${flagship.slug}`}
                 class="btn-secondary-light"
               >
                 View Details
                 <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
-              </button>
+              </a>
             </div>
           </div>
         </article>
@@ -160,14 +159,13 @@ const [flagship, ...secondary] = FEATURED_VEHICLES;
                   <span>·</span>
                   <span>{formatMileage(vehicle.specs.mileageKm)}</span>
                 </div>
-                <button
-                  type="button"
-                  data-quick-view={vehicle.id}
+                <a
+                  href={`/vehicles/${vehicle.slug}`}
                   class="inline-flex items-center gap-1.5 font-sans text-xs font-bold tracking-[0.14em] text-navy uppercase transition-colors hover:text-gold-ink"
                 >
                   View Details
                   <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
-                </button>
+                </a>
               </div>
             </div>
           </article>

@@ -123,9 +123,13 @@ for (const v of DEMO_VEHICLES) {
           of {DEMO_VEHICLES.length} demonstration vehicles
           <span id="filter-category-chip" class="ml-2 hidden border border-gold-ink/40 bg-gold/10 px-2 py-0.5 text-[0.66rem] text-gold-ink uppercase"></span>
         </p>
-        <p class="font-mono text-[0.65rem] tracking-[0.12em] text-muted uppercase">
-          Demo prices in USD · Sample only
-        </p>
+        <a
+          href="/vehicles"
+          id="discovery-open-full"
+          class="font-mono text-[0.68rem] font-medium tracking-[0.14em] text-navy uppercase underline-offset-4 transition-colors hover:text-gold-ink hover:underline"
+        >
+          View Full Inventory ({DEMO_VEHICLES.length}) &rarr;
+        </a>
       </div>
     </div>
 
@@ -208,13 +212,12 @@ for (const v of DEMO_VEHICLES) {
                     <span class="font-semibold text-charcoal">{formatMileage(vehicle.specs.mileageKm)}</span>
                   </div>
                 </div>
-                <button
-                  type="button"
-                  data-quick-view={vehicle.id}
-                  class="mt-5 w-full border border-navy py-2.5 font-sans text-[0.74rem] font-bold tracking-[0.12em] text-navy uppercase transition-colors hover:bg-navy hover:text-ivory"
+                <a
+                  href={`/vehicles/${vehicle.slug}`}
+                  class="mt-5 inline-flex w-full items-center justify-center border border-navy py-2.5 font-sans text-[0.74rem] font-bold tracking-[0.12em] text-navy uppercase transition-colors hover:bg-navy hover:text-ivory"
                 >
                   View Details
-                </button>
+                </a>
               </div>
             </article>
           ))
@@ -328,6 +331,20 @@ for (const v of DEMO_VEHICLES) {
       } else {
         categoryChipEl.classList.add('hidden');
       }
+    }
+
+    const openFullLink = document.getElementById('discovery-open-full');
+    if (openFullLink instanceof HTMLAnchorElement) {
+      const params = new URLSearchParams();
+      if (make) params.set('make', make);
+      if (model) params.set('model', model);
+      if (year) params.set('year', year);
+      if (price) params.set('price', price);
+      if (condition) params.set('condition', condition);
+      if (transmission) params.set('transmission', transmission);
+      if (activeBodyType) params.set('body', activeBodyType);
+      const qs = params.toString();
+      openFullLink.href = qs ? `/vehicles?${qs}` : '/vehicles';
     }
   }
 

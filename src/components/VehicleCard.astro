@@ -1,0 +1,175 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import type { Vehicle } from '@data/vehicles';
+import { formatCurrency, formatMileage } from '@utils/format';
+
+export interface Props {
+  vehicle: Vehicle;
+  variant?: 'light' | 'dark';
+  showFilterAttrs?: boolean;
+}
+
+const { vehicle, variant = 'light', showFilterAttrs = true } = Astro.props;
+const detailHref = `/vehicles/${vehicle.slug}`;
+const isDark = variant === 'dark';
+
+const filterAttrs = showFilterAttrs
+  ? {
+      'data-inventory-card': '',
+      'data-id': vehicle.id,
+      'data-make': vehicle.make,
+      'data-model': vehicle.model,
+      'data-year': String(vehicle.year),
+      'data-price': String(vehicle.price),
+      'data-mileage': String(vehicle.specs.mileageKm ?? 9999999),
+      'data-condition': vehicle.condition,
+      'data-transmission': vehicle.specs.transmission,
+      'data-fuel': vehicle.specs.fuelType,
+      'data-body': vehicle.specs.bodyType,
+      'data-featured': vehicle.featured ? '1' : '0',
+      'data-search': [
+        vehicle.make,
+        vehicle.model,
+        vehicle.trim ?? '',
+        String(vehicle.year),
+        vehicle.condition,
+        vehicle.specs.bodyType,
+        vehicle.specs.fuelType,
+        vehicle.specs.transmission,
+        vehicle.specs.exteriorColor ?? '',
+        vehicle.specs.engineCapacity,
+      ]
+        .join(' ')
+        .toLowerCase(),
+    }
+  : {};
+---
+
+<article
+  {...filterAttrs}
+  class:list={[
+    'group flex h-full flex-col border transition-all duration-300',
+    isDark
+      ? 'border-ivory/12 bg-navy-deep hover:border-gold/55'
+      : 'border-hairline bg-alabaster hover:border-navy/30 hover:shadow-[var(--shadow-subtle)]',
+  ]}
+>
+  <a href={detailHref} class="relative block aspect-[16/10] overflow-hidden bg-navy-deep">
+    <img
+      src={vehicle.images[0].src}
+      alt={vehicle.images[0].alt}
+      width={vehicle.images[0].width}
+      height={vehicle.images[0].height}
+      loading="lazy"
+      class="h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-luxury)] group-hover:scale-105"
+    />
+    <span class="absolute top-3 left-3 bg-navy-deep/88 px-2.5 py-1 font-mono text-[0.62rem] tracking-[0.14em] text-ivory uppercase backdrop-blur-sm">
+      {vehicle.condition}
+    </span>
+    <span
+      class:list={[
+        'absolute top-3 right-3 px-2.5 py-1 font-mono text-[0.62rem] font-semibold tracking-[0.14em] uppercase backdrop-blur-sm',
+        vehicle.availability === 'Available'
+          ? 'bg-gold/94 text-navy-deep'
+          : vehicle.availability === 'Reserved'
+            ? 'bg-charcoal/88 text-ivory'
+            : 'bg-slate/90 text-ivory',
+      ]}
+    >
+      {vehicle.availability}
+    </span>
+  </a>
+
+  <div class="flex flex-1 flex-col justify-between p-6">
+    <div>
+      <p
+        class:list={[
+          'font-mono text-[0.64rem] tracking-[0.14em] uppercase',
+          isDark ? 'text-gold/85' : 'text-muted',
+        ]}
+      >
+        {vehicle.year} · {vehicle.specs.bodyType} · {vehicle.specs.fuelType}
+      </p>
+      <h3
+        class:list={[
+          'mt-2 font-display text-2xl leading-snug',
+          isDark ? 'text-ivory' : 'text-navy',
+        ]}
+      >
+        <a
+          href={detailHref}
+          class:list={[
+            'transition-colors',
+            isDark ? 'hover:text-gold' : 'hover:text-gold-ink',
+          ]}
+        >
+          {vehicle.make} {vehicle.model}
+        </a>
+      </h3>
+      {
+        vehicle.trim && (
+          <p class:list={['mt-0.5 font-mono text-[0.66rem] uppercase', isDark ? 'text-ivory/55' : 'text-slate']}>
+            {vehicle.trim}
+          </p>
+        )
+      }
+      <p
+        class:list={[
+          'mt-3 font-sans text-xl font-bold tabular-nums',
+          isDark ? 'text-ivory' : 'text-charcoal',
+        ]}
+      >
+        {formatCurrency(vehicle.price, vehicle.currency)}
+        <span
+          class:list={[
+            'ml-1.5 font-mono text-[0.6rem] font-normal tracking-[0.12em] uppercase',
+            isDark ? 'text-ivory/48' : 'text-muted',
+          ]}
+        >
+          Demo
+        </span>
+      </p>
+    </div>
+
+    <div class="mt-5">
+      <dl
+        class:list={[
+          'grid grid-cols-2 gap-3 border-t pt-4 text-xs',
+          isDark ? 'border-ivory/12 text-ivory/70' : 'border-hairline text-slate',
+        ]}
+      >
+        <div>
+          <dt class:list={['font-mono text-[0.58rem] tracking-[0.12em] uppercase', isDark ? 'text-ivory/48' : 'text-muted']}>
+            Transmission
+          </dt>
+          <dd class:list={['mt-0.5 font-semibold', isDark ? 'text-ivory' : 'text-charcoal']}>
+            {vehicle.specs.transmission}
+          </dd>
+        </div>
+        <div>
+          <dt class:list={['font-mono text-[0.58rem] tracking-[0.12em] uppercase', isDark ? 'text-ivory/48' : 'text-muted']}>
+            Mileage
+          </dt>
+          <dd class:list={['mt-0.5 font-semibold', isDark ? 'text-ivory' : 'text-charcoal']}>
+            {formatMileage(vehicle.specs.mileageKm)}
+          </dd>
+        </div>
+      </dl>
+
+      <div class="mt-5 flex items-center gap-2">
+        <a
+          href={detailHref}
+          class:list={[
+            'inline-flex flex-1 items-center justify-center gap-2 border py-2.5 font-sans text-[0.72rem] font-bold tracking-[0.12em] uppercase transition-colors',
+            isDark
+              ? 'border-gold/55 text-gold hover:bg-gold hover:text-navy-deep'
+              : 'border-navy text-navy hover:bg-navy hover:text-ivory',
+          ]}
+        >
+          View Details
+          <ArrowUpRight class="h-3.5 w-3.5" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </div>
+</article>
