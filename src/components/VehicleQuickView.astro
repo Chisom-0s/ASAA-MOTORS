@@ -1,0 +1,262 @@
+---
+import { Check, Copy, MessageCircle, X } from '@lucide/astro';
+import { DEMO_VEHICLES } from '@data/demo-vehicles';
+import { SITE_CONFIG } from '@data/site';
+import { formatCurrency, formatMileage } from '@utils/format';
+
+const serializedVehicles = DEMO_VEHICLES.map((v) => ({
+  id: v.id,
+  make: v.make,
+  model: v.model,
+  trim: v.trim || '',
+  year: v.year,
+  priceFormatted: formatCurrency(v.price, v.currency),
+  condition: v.condition,
+  availability: v.availability,
+  summary: v.summary,
+  description: v.description,
+  features: v.features,
+  image: v.images[0].src,
+  alt: v.images[0].alt,
+  mileage: formatMileage(v.specs.mileageKm),
+  transmission: v.specs.transmission,
+  fuelType: v.specs.fuelType,
+  engineCapacity: v.specs.engineCapacity,
+  bodyType: v.specs.bodyType,
+  exteriorColor: v.specs.exteriorColor || '—',
+  interiorColor: v.specs.interiorColor || '—',
+}));
+---
+
+<div
+  id="vehicle-quick-view"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="qv-title"
+  hidden
+  class="fixed inset-0 z-[90] flex items-center justify-center p-4 sm:p-6"
+>
+  <!-- Backdrop -->
+  <div
+    id="qv-backdrop"
+    class="absolute inset-0 bg-navy-deep/82 backdrop-blur-sm"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Modal Panel -->
+  <div class="relative z-10 flex max-h-[92svh] w-full max-w-4xl flex-col overflow-hidden border border-gold/30 bg-alabaster text-charcoal shadow-[var(--shadow-elevated)]">
+    <!-- Top Bar -->
+    <div class="flex items-center justify-between border-b border-hairline bg-navy px-6 py-4 text-ivory">
+      <p class="font-mono text-[0.68rem] tracking-[0.18em] text-gold uppercase">
+        Vehicle Preview · Demonstration Listing
+      </p>
+      <button
+        type="button"
+        id="qv-close-btn"
+        aria-label="Close vehicle preview"
+        class="inline-flex h-9 w-9 items-center justify-center border border-ivory/20 text-ivory transition-colors hover:border-gold hover:text-gold"
+      >
+        <X class="h-4 w-4" aria-hidden="true" />
+      </button>
+    </div>
+
+    <!-- Scrollable Content -->
+    <div class="overflow-y-auto">
+      <div class="grid lg:grid-cols-12">
+        <div class="relative aspect-[16/10] bg-navy-deep lg:col-span-6 lg:aspect-auto lg:min-h-[340px]">
+          <img id="qv-img" src="" alt="" class="h-full w-full object-cover" />
+          <span
+            id="qv-availability"
+            class="absolute bottom-4 left-4 bg-gold px-3 py-1 font-mono text-[0.62rem] font-semibold tracking-[0.14em] text-navy-deep uppercase"
+          ></span>
+        </div>
+
+        <div class="flex flex-col justify-between p-6 sm:p-8 lg:col-span-6">
+          <div>
+            <p id="qv-meta" class="font-mono text-[0.68rem] tracking-[0.14em] text-muted uppercase"></p>
+            <h3 id="qv-title" class="mt-2 font-display text-3xl text-navy"></h3>
+            <p id="qv-trim" class="mt-1 font-mono text-xs text-slate uppercase"></p>
+            <p id="qv-price" class="mt-4 font-sans text-2xl font-bold text-charcoal tabular-nums"></p>
+            <p id="qv-desc" class="mt-4 text-sm leading-relaxed text-slate"></p>
+          </div>
+
+          <div class="mt-6 border-t border-hairline pt-5">
+            <p class="font-mono text-[0.64rem] tracking-[0.14em] text-muted uppercase">
+              Prefilled Enquiry Action
+            </p>
+            <div class="mt-3 flex flex-wrap items-center gap-3">
+              <button type="button" id="qv-copy-wa" class="btn-primary">
+                <Copy class="h-4 w-4" id="qv-copy-icon" aria-hidden="true" />
+                <Check class="hidden h-4 w-4" id="qv-copied-icon" aria-hidden="true" />
+                <span id="qv-copy-label">Copy WhatsApp Enquiry</span>
+              </button>
+              <a id="qv-wa-link" href="#" target="_blank" rel="noopener noreferrer" hidden class="btn-primary">
+                <MessageCircle class="h-4 w-4" aria-hidden="true" />
+                Enquire on WhatsApp
+              </a>
+            </div>
+            <p class="mt-2 font-mono text-[0.62rem] text-muted">
+              {SITE_CONFIG.contact.whatsappPlaceholderLabel} · Full detail pages launch in Phase 3.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Technical Specifications & Features -->
+      <div class="border-t border-hairline bg-ivory p-6 sm:p-8">
+        <h4 class="font-mono text-[0.68rem] font-medium tracking-[0.18em] text-gold-ink uppercase">
+          Key Sample Specifications
+        </h4>
+        <dl class="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3 lg:grid-cols-6">
+          <div>
+            <dt class="spec-label">Mileage</dt>
+            <dd id="qv-mileage" class="spec-value mt-1 text-sm"></dd>
+          </div>
+          <div>
+            <dt class="spec-label">Transmission</dt>
+            <dd id="qv-transmission" class="spec-value mt-1 text-sm"></dd>
+          </div>
+          <div>
+            <dt class="spec-label">Fuel</dt>
+            <dd id="qv-fuel" class="spec-value mt-1 text-sm"></dd>
+          </div>
+          <div>
+            <dt class="spec-label">Engine</dt>
+            <dd id="qv-engine" class="spec-value mt-1 text-sm"></dd>
+          </div>
+          <div>
+            <dt class="spec-label">Exterior</dt>
+            <dd id="qv-exterior" class="spec-value mt-1 text-sm"></dd>
+          </div>
+          <div>
+            <dt class="spec-label">Interior</dt>
+            <dd id="qv-interior" class="spec-value mt-1 text-sm"></dd>
+          </div>
+        </dl>
+
+        <h4 class="mt-7 font-mono text-[0.68rem] font-medium tracking-[0.18em] text-gold-ink uppercase">
+          Highlighted Features
+        </h4>
+        <ul id="qv-features" class="mt-3 grid gap-2 text-sm text-slate sm:grid-cols-2"></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script define:vars={{ serializedVehicles, brandName: SITE_CONFIG.brand.name, whatsappNumber: SITE_CONFIG.contact.whatsappNumber }}>
+  const modal = document.getElementById('vehicle-quick-view');
+  const backdrop = document.getElementById('qv-backdrop');
+  const closeBtn = document.getElementById('qv-close-btn');
+  const copyBtn = document.getElementById('qv-copy-wa');
+  const copyLabel = document.getElementById('qv-copy-label');
+  const copyIcon = document.getElementById('qv-copy-icon');
+  const copiedIcon = document.getElementById('qv-copied-icon');
+  const waLink = document.getElementById('qv-wa-link');
+
+  let activeMessage = '';
+  let lastTrigger = null;
+
+  function setText(id, text) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text;
+  }
+
+  function openModal(vehicleId, triggerEl) {
+    const vehicle = serializedVehicles.find((v) => v.id === vehicleId);
+    if (!vehicle || !modal) return;
+    lastTrigger = triggerEl || null;
+
+    const img = document.getElementById('qv-img');
+    if (img instanceof HTMLImageElement) {
+      img.src = vehicle.image;
+      img.alt = vehicle.alt;
+    }
+
+    setText('qv-meta', `${vehicle.year} · ${vehicle.condition} · ${vehicle.bodyType}`);
+    setText('qv-title', `${vehicle.make} ${vehicle.model}`);
+    setText('qv-trim', vehicle.trim);
+    setText('qv-price', `${vehicle.priceFormatted} (Demo)`);
+    setText('qv-desc', vehicle.description);
+    setText('qv-availability', vehicle.availability);
+    setText('qv-mileage', vehicle.mileage);
+    setText('qv-transmission', vehicle.transmission);
+    setText('qv-fuel', vehicle.fuelType);
+    setText('qv-engine', vehicle.engineCapacity);
+    setText('qv-exterior', vehicle.exteriorColor);
+    setText('qv-interior', vehicle.interiorColor);
+
+    const featuresEl = document.getElementById('qv-features');
+    if (featuresEl) {
+      featuresEl.innerHTML = vehicle.features
+        .map((feat) => `<li class="flex items-center gap-2"><span class="h-1 w-1 shrink-0 bg-gold-ink"></span><span>${feat}</span></li>`)
+        .join('');
+    }
+
+    activeMessage = [
+      `Hello ${brandName},`,
+      '',
+      'I am interested in the following demonstration listing:',
+      `- Vehicle: ${vehicle.year} ${vehicle.make} ${vehicle.model}`,
+      `- Listed Demo Price: ${vehicle.priceFormatted}`,
+      `- Reference: ${vehicle.id}`,
+      '',
+      'Could you please confirm current availability and inspection details?',
+    ].join('\n');
+
+    if (whatsappNumber && waLink instanceof HTMLAnchorElement && copyBtn) {
+      const sanitized = String(whatsappNumber).replace(/\D/g, '');
+      waLink.href = `https://wa.me/${sanitized}?text=${encodeURIComponent(activeMessage)}`;
+      waLink.hidden = false;
+      copyBtn.hidden = true;
+    } else if (waLink instanceof HTMLAnchorElement && copyBtn) {
+      waLink.hidden = true;
+      copyBtn.hidden = false;
+    }
+
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    closeBtn?.focus();
+  }
+
+  function closeModal() {
+    if (!modal) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (lastTrigger && typeof lastTrigger.focus === 'function') {
+      lastTrigger.focus();
+    }
+  }
+
+  document.addEventListener('click', (event) => {
+    const target = event.target instanceof Element ? event.target.closest('[data-quick-view]') : null;
+    if (target) {
+      const id = target.getAttribute('data-quick-view');
+      if (id) openModal(id, target);
+    }
+  });
+
+  closeBtn?.addEventListener('click', closeModal);
+  backdrop?.addEventListener('click', closeModal);
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && modal && !modal.hidden) {
+      closeModal();
+    }
+  });
+
+  copyBtn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(activeMessage);
+      if (copyLabel) copyLabel.textContent = 'Enquiry Copied';
+      copyIcon?.classList.add('hidden');
+      copiedIcon?.classList.remove('hidden');
+      window.setTimeout(() => {
+        if (copyLabel) copyLabel.textContent = 'Copy WhatsApp Enquiry';
+        copyIcon?.classList.remove('hidden');
+        copiedIcon?.classList.add('hidden');
+      }, 2200);
+    } catch {
+      window.prompt('Copy this enquiry message:', activeMessage);
+    }
+  });
+</script>

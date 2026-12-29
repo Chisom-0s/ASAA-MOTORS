@@ -1,0 +1,43 @@
+---
+import { Info } from '@lucide/astro';
+import { DEMO_TESTIMONIALS } from '@data/site-content';
+---
+
+<section
+  id="demo-testimonials"
+  aria-label="Demonstration testimonial layout preview"
+  class="asaa-section-sm border-b border-hairline bg-ivory"
+>
+  <div class="asaa-container">
+    <!-- Explicit Demonstration Label (never presented as real customer reviews) -->
+    <div class="flex flex-col justify-between gap-4 border border-gold-ink/30 bg-gold/8 px-6 py-4 sm:flex-row sm:items-center">
+      <div class="flex items-center gap-3">
+        <Info class="h-4 w-4 shrink-0 text-gold-ink" aria-hidden="true" />
+        <p class="font-mono text-[0.7rem] font-medium tracking-[0.14em] text-navy uppercase">
+          Demonstration Content · Sample Client Feedback Layout
+        </p>
+      </div>
+      <span class="text-xs text-slate">
+        Not genuine reviews — replace with verified customer quotes prior to launch.
+      </span>
+    </div>
+
+    <div class="mt-8 grid gap-6 md:grid-cols-3">
+      {
+        DEMO_TESTIMONIALS.map((item) => (
+          <figure class="flex flex-col justify-between border border-hairline bg-alabaster p-7">
+            <blockquote class="font-display text-lg leading-snug text-navy/85">
+              “{item.quote}”
+            </blockquote>
+            <figcaption class="mt-6 border-t border-hairline pt-4">
+              <p class="font-sans text-sm font-bold text-charcoal">{item.label}</p>
+              <p class="mt-0.5 font-mono text-[0.64rem] tracking-[0.1em] text-muted uppercase">
+                {item.context}
+              </p>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,5 +1,5 @@
 ---
-import { Menu, X } from '@lucide/astro';
+import { Menu, MessageCircle, X } from '@lucide/astro';
 import BrandLogo from '@components/BrandLogo.astro';
 import { PRIMARY_NAV } from '@data/navigation';
 import { SITE_CONFIG } from '@data/site';
@@ -13,12 +13,12 @@ const { activePath = Astro.url.pathname } = Astro.props;
 
 <header
   id="site-header"
-  class="sticky top-0 z-50 w-full border-b border-ivory/12 bg-navy/96 text-ivory backdrop-blur-md transition-colors duration-300"
+  class="sticky top-0 z-50 w-full border-b border-ivory/10 bg-navy/92 text-ivory backdrop-blur-md transition-all duration-300"
 >
   <div class="asaa-container flex h-20 items-center justify-between gap-6">
-    <!-- Brand Lockup -->
+    <!-- Brand Logo -->
     <a
-      href="/"
+      href="#top"
       class="inline-flex shrink-0 items-center focus-visible:outline-gold"
       aria-label={`${SITE_CONFIG.brand.name} — Home`}
     >
@@ -26,12 +26,12 @@ const { activePath = Astro.url.pathname } = Astro.props;
         variant="horizontal"
         theme="dark"
         eager={true}
-        class="h-10 w-auto sm:h-11"
+        class="h-9 w-auto sm:h-11"
       />
     </a>
 
-    <!-- Desktop Navigation Foundation -->
-    <nav aria-label="Primary navigation" class="hidden items-center gap-7 lg:flex">
+    <!-- Desktop Navigation -->
+    <nav aria-label="Primary navigation" class="hidden items-center gap-8 lg:flex">
       {
         PRIMARY_NAV.map((item) => {
           const isActive = activePath === item.href;
@@ -39,26 +39,28 @@ const { activePath = Astro.url.pathname } = Astro.props;
             <a
               href={item.href}
               aria-current={isActive ? 'page' : undefined}
-              class:list={[
-                'relative py-1 text-[0.78rem] font-semibold tracking-[0.14em] uppercase transition-colors duration-200',
-                isActive ? 'text-gold' : 'text-ivory/82 hover:text-gold',
-              ]}
+              class="group relative py-1 text-[0.76rem] font-semibold tracking-[0.16em] text-ivory/84 uppercase transition-colors duration-200 hover:text-gold"
             >
               {item.label}
+              <span
+                class="absolute right-0 -bottom-0.5 left-0 h-px origin-left scale-x-0 bg-gold transition-transform duration-300 ease-[var(--ease-luxury)] group-hover:scale-x-100"
+                aria-hidden="true"
+              ></span>
             </a>
           );
         })
       }
     </nav>
 
-    <!-- Right Action Slot (Phase 1 Status / Future WhatsApp Enquiry CTA) -->
+    <!-- Prominent Enquiry / WhatsApp CTA -->
     <div class="hidden items-center gap-4 lg:flex">
-      <span
-        class="inline-flex items-center gap-2 border border-gold/35 bg-gold/8 px-3 py-1.5 font-mono text-[0.68rem] font-medium tracking-[0.16em] text-gold uppercase"
+      <a
+        href="#contact"
+        class="inline-flex items-center gap-2 border border-gold bg-gold px-5 py-2.5 text-[0.72rem] font-bold tracking-[0.14em] text-navy-deep uppercase transition-all duration-200 hover:border-gold-light hover:bg-gold-light"
       >
-        <span class="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true"></span>
-        Phase 01 · System
-      </span>
+        <MessageCircle class="h-3.5 w-3.5" aria-hidden="true" />
+        Enquire Now
+      </a>
     </div>
 
     <!-- Mobile Menu Toggle -->
@@ -75,9 +77,9 @@ const { activePath = Astro.url.pathname } = Astro.props;
     </button>
   </div>
 
-  <!-- Refined Gold Hairline Base -->
+  <!-- Subtle Gold Hairline -->
   <div
-    class="h-px w-full bg-linear-to-r from-transparent via-gold/45 to-transparent"
+    class="h-px w-full bg-linear-to-r from-transparent via-gold/40 to-transparent"
     aria-hidden="true"
   ></div>
 
@@ -87,39 +89,50 @@ const { activePath = Astro.url.pathname } = Astro.props;
     hidden
     class="border-t border-ivory/10 bg-navy-deep lg:hidden"
   >
-    <nav aria-label="Mobile navigation" class="asaa-container flex flex-col py-6">
-      <p class="asaa-eyebrow mb-4 text-gold/80">Brand System</p>
+    <nav aria-label="Mobile navigation" class="asaa-container flex flex-col py-7">
+      <p class="asaa-eyebrow mb-4 text-gold/80">Showroom Menu</p>
       <ul class="flex flex-col divide-y divide-ivory/10">
         {
           PRIMARY_NAV.map((item) => (
             <li>
               <a
                 href={item.href}
-                class="flex items-center justify-between py-3.5 text-sm font-semibold tracking-[0.08em] text-ivory uppercase transition-colors hover:text-gold"
+                class="flex items-center justify-between py-4 text-sm font-semibold tracking-[0.12em] text-ivory uppercase transition-colors hover:text-gold"
                 data-mobile-nav-link
               >
                 <span>{item.label}</span>
-                {item.description && (
-                  <span class="font-sans text-xs font-normal tracking-normal text-ivory/50 normal-case">
-                    {item.description}
-                  </span>
-                )}
+                <span class="font-mono text-[0.65rem] text-gold/70" aria-hidden="true">&rarr;</span>
               </a>
             </li>
           ))
         }
       </ul>
-      <div class="mt-6 flex items-center justify-between border-t border-ivory/10 pt-5">
-        <span class="font-mono text-[0.68rem] tracking-[0.16em] text-gold uppercase">
-          Phase 01 · Foundation
-        </span>
-        <span class="text-xs text-ivory/55">Demo Build</span>
+      <div class="mt-7 flex flex-col gap-4 border-t border-ivory/10 pt-6">
+        <a
+          href="#contact"
+          data-mobile-nav-link
+          class="btn-primary w-full justify-center"
+        >
+          <MessageCircle class="h-4 w-4" aria-hidden="true" />
+          WhatsApp &amp; Enquiries
+        </a>
+        <p class="text-center font-mono text-[0.62rem] tracking-[0.16em] text-ivory/50 uppercase">
+          {SITE_CONFIG.brand.tagline}
+        </p>
       </div>
     </nav>
   </div>
 </header>
 
+<style>
+  #site-header.is-scrolled {
+    background-color: rgba(7, 20, 45, 0.96);
+    box-shadow: 0 10px 30px rgba(7, 20, 45, 0.25);
+  }
+</style>
+
 <script>
+  const header = document.getElementById('site-header');
   const toggleBtn = document.getElementById('mobile-menu-toggle');
   const drawer = document.getElementById('mobile-menu-drawer');
   const iconOpen = document.getElementById('menu-icon-open');
@@ -149,4 +162,12 @@ const { activePath = Astro.url.pathname } = Astro.props;
       toggleBtn.focus();
     }
   });
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      header?.classList.toggle('is-scrolled', window.scrollY > 40);
+    },
+    { passive: true },
+  );
 </script>

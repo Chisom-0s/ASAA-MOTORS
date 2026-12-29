@@ -1,0 +1,173 @@
+---
+import { Check, Clock, Copy, Mail, MapPin, MessageCircle, Phone } from '@lucide/astro';
+import { SITE_CONFIG } from '@data/site';
+import { buildGeneralEnquiryMessage, getWhatsAppLink } from '@utils/whatsapp';
+
+const generalMsg = buildGeneralEnquiryMessage();
+const wa = getWhatsAppLink(generalMsg);
+---
+
+<section id="contact" class="relative overflow-hidden bg-navy text-ivory">
+  <div
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_80%,rgba(212,175,55,0.12),transparent_55%)]"
+    aria-hidden="true"
+  ></div>
+
+  <div class="asaa-container relative py-20 lg:py-24">
+    <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <!-- Left: Strong Contact CTA -->
+      <div class="lg:col-span-6">
+        <div class="flex items-center gap-3">
+          <span class="asaa-rule-gold" aria-hidden="true"></span>
+          <p class="asaa-eyebrow text-gold">Direct Enquiries</p>
+        </div>
+
+        <h2 class="mt-5 text-[length:var(--text-display-md)] leading-[1.12] text-ivory">
+          Ready to explore your next drive?
+        </h2>
+
+        <p class="mt-5 max-w-lg text-base leading-relaxed text-ivory/76">
+          Reach out to ASAA MOTORS for vehicle availability, specification confirmations,
+          or viewing appointments. Official phone, WhatsApp, and showroom location details
+          below remain clearly marked placeholders pending confirmation from the owner.
+        </p>
+
+        <!-- Placeholder Contact Details Matrix -->
+        <ul class="mt-9 grid gap-5 border-t border-ivory/14 pt-8 sm:grid-cols-2">
+          <li class="flex items-start gap-3">
+            <MapPin class="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+            <div>
+              <span class="block font-mono text-[0.64rem] tracking-[0.14em] text-ivory/50 uppercase">Showroom</span>
+              <span class="mt-1 block text-sm text-ivory/84">{SITE_CONFIG.contact.addressDisplay}</span>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <Phone class="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+            <div>
+              <span class="block font-mono text-[0.64rem] tracking-[0.14em] text-ivory/50 uppercase">Telephone</span>
+              <span class="mt-1 block text-sm text-ivory/84">{SITE_CONFIG.contact.phoneDisplay}</span>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <Mail class="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+            <div>
+              <span class="block font-mono text-[0.64rem] tracking-[0.14em] text-ivory/50 uppercase">Email</span>
+              <span class="mt-1 block text-sm text-ivory/84">{SITE_CONFIG.contact.emailDisplay}</span>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <Clock class="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+            <div>
+              <span class="block font-mono text-[0.64rem] tracking-[0.14em] text-ivory/50 uppercase">Hours</span>
+              <span class="mt-1 block text-sm text-ivory/84">{SITE_CONFIG.contact.hoursDisplay}</span>
+            </div>
+          </li>
+        </ul>
+
+        <!-- Social Placeholders -->
+        <div class="mt-8 border-t border-ivory/14 pt-6">
+          <p class="font-mono text-[0.64rem] tracking-[0.16em] text-ivory/50 uppercase">
+            Social Channels (Placeholders)
+          </p>
+          <div class="mt-3 flex flex-wrap gap-3">
+            {
+              SITE_CONFIG.social.map((social) => (
+                <span class="inline-flex items-center border border-ivory/16 px-3 py-1.5 font-mono text-[0.66rem] text-ivory/72">
+                  {social.label}: {social.placeholderHandle}
+                </span>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: WhatsApp Enquiry Preview Card -->
+      <div class="lg:col-span-6">
+        <div class="border border-ivory/16 bg-navy-deep p-7 sm:p-9">
+          <div class="flex items-center justify-between gap-4 border-b border-ivory/12 pb-5">
+            <div class="flex items-center gap-2.5">
+              <MessageCircle class="h-5 w-5 text-gold" aria-hidden="true" />
+              <h3 class="font-sans text-sm font-bold tracking-[0.12em] text-ivory uppercase">
+                WhatsApp Enquiry Workflow
+              </h3>
+            </div>
+            <span class="border border-gold/40 bg-gold/10 px-2.5 py-0.5 font-mono text-[0.6rem] tracking-[0.14em] text-gold uppercase">
+              {wa.isPlaceholder ? 'Placeholder Mode' : 'Active'}
+            </span>
+          </div>
+
+          <p class="mt-5 text-sm leading-relaxed text-ivory/72">
+            Every vehicle in this showroom automatically generates a prefilled WhatsApp
+            enquiry message. Configure <code class="font-mono text-xs text-gold">whatsappNumber</code>
+            inside <code class="font-mono text-xs text-gold">src/data/site.ts</code> to activate
+            direct one-tap launch.
+          </p>
+
+          <div class="mt-5">
+            <label for="contact-wa-preview" class="font-mono text-[0.64rem] tracking-[0.14em] text-ivory/55 uppercase">
+              Generated Message Preview
+            </label>
+            <textarea
+              id="contact-wa-preview"
+              readonly
+              rows="5"
+              class="mt-2 w-full resize-none border border-ivory/14 bg-navy/75 p-4 font-mono text-xs leading-relaxed text-ivory/88 focus:border-gold focus:outline-none"
+            >{generalMsg}</textarea>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            {
+              wa.href ? (
+                <a href={wa.href} target="_blank" rel="noopener noreferrer" class="btn-primary">
+                  <MessageCircle class="h-4 w-4" aria-hidden="true" />
+                  Open in WhatsApp
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  id="copy-general-wa-btn"
+                  class="btn-primary"
+                  data-copy-text={generalMsg}
+                >
+                  <Copy class="h-4 w-4" id="copy-wa-icon" aria-hidden="true" />
+                  <Check class="hidden h-4 w-4" id="copied-wa-icon" aria-hidden="true" />
+                  <span id="copy-wa-label">Copy Enquiry Message</span>
+                </button>
+              )
+            }
+            <span class="font-mono text-[0.66rem] text-ivory/55">
+              {SITE_CONFIG.contact.whatsappPlaceholderLabel}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const btn = document.getElementById('copy-general-wa-btn');
+  const label = document.getElementById('copy-wa-label');
+  const iconCopy = document.getElementById('copy-wa-icon');
+  const iconCopied = document.getElementById('copied-wa-icon');
+
+  btn?.addEventListener('click', async () => {
+    const text = btn.getAttribute('data-copy-text') || '';
+    try {
+      await navigator.clipboard.writeText(text);
+      if (label) label.textContent = 'Message Copied';
+      iconCopy?.classList.add('hidden');
+      iconCopied?.classList.remove('hidden');
+      window.setTimeout(() => {
+        if (label) label.textContent = 'Copy Enquiry Message';
+        iconCopy?.classList.remove('hidden');
+        iconCopied?.classList.add('hidden');
+      }, 2400);
+    } catch {
+      const textarea = document.getElementById('contact-wa-preview');
+      if (textarea instanceof HTMLTextAreaElement) {
+        textarea.select();
+      }
+    }
+  });
+</script>

@@ -1,0 +1,57 @@
+---
+import { CircleCheck, Compass, Eye, HeartHandshake, MessageSquare } from '@lucide/astro';
+import { TRUST_PILLARS } from '@data/site-content';
+
+const icons = [Compass, Eye, HeartHandshake, MessageSquare, CircleCheck];
+---
+
+<section id="why-asaa" class="asaa-section border-b border-hairline bg-alabaster">
+  <div class="asaa-container">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <div class="flex items-center gap-3">
+          <span class="asaa-rule-gold" aria-hidden="true"></span>
+          <p class="asaa-eyebrow text-gold-ink">Why Choose ASAA MOTORS</p>
+        </div>
+        <h2 class="mt-4 text-[length:var(--text-display-md)] leading-[1.15] text-navy">
+          Built on clarity and lasting trust.
+        </h2>
+        <p class="mt-5 text-sm leading-relaxed text-slate">
+          Every element of the showroom experience is designed to give prospective buyers
+          clear information, respectful guidance, and an effortless way to enquire—without
+          unverified promises.
+        </p>
+      </div>
+
+      <div class="lg:col-span-8">
+        <div class="divide-y divide-hairline border-y border-hairline">
+          {
+            TRUST_PILLARS.map((pillar, i) => {
+              const Icon = icons[i % icons.length];
+              return (
+                <article class="grid gap-4 py-7 sm:grid-cols-12 sm:items-start">
+                  <div class="flex items-center gap-3 sm:col-span-2">
+                    <span class="font-mono text-xs tracking-[0.14em] text-gold-ink">
+                      {pillar.index}
+                    </span>
+                    <Icon class="h-4 w-4 text-navy/75" aria-hidden="true" />
+                  </div>
+                  <div class="sm:col-span-4">
+                    <h3 class="font-sans text-base font-bold text-navy">
+                      {pillar.title}
+                    </h3>
+                  </div>
+                  <div class="sm:col-span-6">
+                    <p class="text-sm leading-relaxed text-slate">
+                      {pillar.description}
+                    </p>
+                  </div>
+                </article>
+              );
+            })
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

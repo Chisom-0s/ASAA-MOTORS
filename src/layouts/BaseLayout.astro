@@ -3,12 +3,14 @@ import '@styles/global.css';
 import SeoHead, { type Props as SeoProps } from '@components/SeoHead.astro';
 import Header from '@components/Header.astro';
 import Footer from '@components/Footer.astro';
+import SplashScreen from '@components/SplashScreen.astro';
 
 export interface Props extends SeoProps {
   activePath?: string;
+  showSplash?: boolean;
 }
 
-const { activePath, ...seoProps } = Astro.props;
+const { activePath, showSplash = false, ...seoProps } = Astro.props;
 ---
 
 <!doctype html>
@@ -17,6 +19,7 @@ const { activePath, ...seoProps } = Astro.props;
     <SeoHead {...seoProps} />
   </head>
   <body>
+    {showSplash && <SplashScreen />}
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <Header activePath={activePath} />
     <main id="main-content" tabindex="-1">

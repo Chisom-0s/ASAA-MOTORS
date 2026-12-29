@@ -1,0 +1,188 @@
+---
+import BrandLogo from '@components/BrandLogo.astro';
+import { SITE_CONFIG } from '@data/site';
+---
+
+<noscript>
+  <style>#asaa-splash { display: none !important; }</style>
+</noscript>
+
+<div
+  id="asaa-splash"
+  role="status"
+  aria-live="polite"
+  aria-label="Loading ASAA MOTORS showroom"
+  class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-navy-deep text-ivory transition-opacity duration-700 ease-[var(--ease-luxury)]"
+>
+  <!-- Ambient radial gold sweep -->
+  <div
+    class="pointer-events-none absolute inset-0 overflow-hidden"
+    aria-hidden="true"
+  >
+    <div class="splash-ambient-glow absolute top-1/2 left-1/2 h-[34rem] w-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full"></div>
+    <div class="splash-light-beam absolute inset-y-0 left-[-35%] w-[45%] skew-x-[-18deg]"></div>
+  </div>
+
+  <!-- Centerpiece emblem & wordmark -->
+  <div class="relative z-10 flex flex-col items-center px-6 text-center">
+    <div class="splash-emblem">
+      <BrandLogo
+        variant="stacked"
+        theme="dark"
+        eager={true}
+        class="h-auto w-[min(340px,78vw)]"
+      />
+    </div>
+
+    <!-- Hairline gold progress rail -->
+    <div class="mt-10 w-60 max-w-[70vw]">
+      <div class="h-px w-full overflow-hidden bg-ivory/15">
+        <div id="asaa-splash-bar" class="splash-progress-fill h-full w-full origin-left bg-gold"></div>
+      </div>
+      <div class="mt-4 flex items-center justify-between gap-4">
+        <span class="font-mono text-[0.7rem] tracking-[0.2em] text-ivory/75 uppercase">
+          Loading your next ride...
+        </span>
+        <span id="asaa-splash-pct" class="font-mono text-[0.68rem] tracking-[0.14em] text-gold tabular-nums">
+          0%
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle non-blocking Skip control -->
+  <button
+    type="button"
+    id="asaa-splash-skip"
+    class="relative z-10 mt-14 border border-ivory/20 px-4 py-1.5 font-mono text-[0.66rem] tracking-[0.2em] text-ivory/65 uppercase transition-colors hover:border-gold hover:text-gold"
+  >
+    Enter Showroom
+  </button>
+
+  <span class="sr-only">{SITE_CONFIG.brand.name} — {SITE_CONFIG.brand.tagline}</span>
+</div>
+
+<style>
+  #asaa-splash.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  .splash-ambient-glow {
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.14) 0%, rgba(11, 31, 68, 0.08) 45%, transparent 72%);
+  }
+
+  .splash-light-beam {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(212, 175, 55, 0.06) 50%,
+      transparent 100%
+    );
+    animation: splashSweep 3.2s var(--ease-luxury) infinite;
+  }
+
+  .splash-emblem {
+    animation: splashEmblemIn 1s var(--ease-luxury) forwards;
+  }
+
+  .splash-progress-fill {
+    transform: scaleX(0);
+  }
+
+  @keyframes splashSweep {
+    0% { transform: translateX(0) skewX(-18deg); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 0.7; }
+    100% { transform: translateX(360%) skewX(-18deg); opacity: 0; }
+  }
+
+  @keyframes splashEmblemIn {
+    from { opacity: 0; transform: translateY(14px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+</style>
+
+<script>
+  const STORAGE_KEY = 'asaa_splash_seen';
+  const DURATION_MS = 4200;
+
+  const splash = document.getElementById('asaa-splash');
+  const bar = document.getElementById('asaa-splash-bar');
+  const pct = document.getElementById('asaa-splash-pct');
+  const skipBtn = document.getElementById('asaa-splash-skip');
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let alreadySeen = false;
+  try {
+    alreadySeen = sessionStorage.getItem(STORAGE_KEY) === '1';
+  } catch {
+    alreadySeen = false;
+  }
+
+  function dismissSplash(immediate = false) {
+    if (!splash) return;
+    try {
+      sessionStorage.setItem(STORAGE_KEY, '1');
+    } catch {
+      /* ignore storage errors */
+    }
+    document.body.style.overflow = '';
+    if (immediate) {
+      splash.remove();
+      return;
+    }
+    splash.classList.add('is-hidden');
+    window.setTimeout(() => splash.remove(), 750);
+  }
+
+  if (!splash || prefersReducedMotion || alreadySeen) {
+    dismissSplash(true);
+  } else {
+    document.body.style.overflow = 'hidden';
+    const start = performance.now();
+    let rafId = 0;
+    let dismissed = false;
+
+    const finish = () => {
+      if (dismissed) return;
+      dismissed = true;
+      cancelAnimationFrame(rafId);
+      if (bar) bar.style.transform = 'scaleX(1)';
+      if (pct) pct.textContent = '100%';
+      window.setTimeout(() => dismissSplash(false), 180);
+    };
+
+    const tick = (now: number) => {
+      const elapsed = now - start;
+      const linear = Math.min(1, elapsed / DURATION_MS);
+      // Smooth ease-out cubic progression
+      const eased = 1 - Math.pow(1 - linear, 2.2);
+      if (bar) bar.style.transform = `scaleX(${eased.toFixed(4)})`;
+      if (pct) pct.textContent = `${Math.round(eased * 100)}%`;
+
+      if (linear < 1 && !dismissed) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        finish();
+      }
+    };
+
+    rafId = requestAnimationFrame(tick);
+
+    skipBtn?.addEventListener('click', () => {
+      dismissed = true;
+      cancelAnimationFrame(rafId);
+      dismissSplash(false);
+    });
+
+    // Hard safety net so page is never trapped
+    window.setTimeout(() => {
+      if (!dismissed) {
+        dismissed = true;
+        dismissSplash(false);
+      }
+    }, DURATION_MS + 1200);
+  }
+</script>

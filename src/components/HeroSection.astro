@@ -1,0 +1,202 @@
+---
+import { ArrowDown, ArrowRight } from '@lucide/astro';
+import { SITE_CONFIG } from '@data/site';
+---
+
+<section
+  id="top"
+  aria-label="ASAA MOTORS flagship introduction"
+  class="relative flex min-h-[min(90svh,860px)] w-full flex-col justify-end overflow-hidden bg-navy-deep text-ivory"
+>
+  <!-- Background Cinematic Automotive Imagery -->
+  <div class="absolute inset-0 overflow-hidden" aria-hidden="true">
+    <img
+      src="/images/hero-coupe.jpg"
+      alt="Flagship grand touring coupe parked outside the ASAA MOTORS architectural showroom at twilight"
+      width="1600"
+      height="900"
+      loading="eager"
+      decoding="sync"
+      fetchpriority="high"
+      class="hero-media h-full w-full object-cover object-[72%_center] sm:object-center"
+    />
+    <!-- Directional editorial scrims for bulletproof text readability -->
+    <div class="absolute inset-0 bg-linear-to-r from-navy-deep/94 via-navy-deep/72 to-navy-deep/24"></div>
+    <div class="absolute inset-0 bg-linear-to-t from-navy-deep via-navy-deep/22 to-navy-deep/45"></div>
+  </div>
+
+  <!-- Foreground Editorial Content -->
+  <div class="asaa-container relative z-10 pt-24 pb-20 sm:pb-24 lg:pb-28">
+    <div class="max-w-2xl">
+      <div class="hero-reveal flex items-center gap-3">
+        <span class="asaa-rule-gold" aria-hidden="true"></span>
+        <p class="asaa-eyebrow text-gold">
+          {SITE_CONFIG.brand.tagline}
+        </p>
+      </div>
+
+      <h1
+        class="hero-reveal mt-6 font-display text-[length:var(--text-display-xl)] leading-[1.06] tracking-[-0.015em] text-ivory"
+      >
+        Automotive poise,<br />curated for you.
+      </h1>
+
+      <!-- Required Rotating Typewriter Sequence -->
+      <div class="hero-reveal mt-6 flex min-h-[2.2rem] items-center gap-2 sm:min-h-[2.5rem]">
+        <span
+          class="font-mono text-base font-normal tracking-[0.02em] text-gold-light sm:text-xl"
+          id="hero-typewriter"
+          aria-live="off"
+        >Find your perfect drive.</span>
+        <span
+          class="hero-cursor inline-block h-5 w-[2px] bg-gold sm:h-6"
+          aria-hidden="true"
+        ></span>
+      </div>
+
+      <p class="hero-reveal mt-6 max-w-xl text-base leading-relaxed text-ivory/78 sm:text-[1.05rem]">
+        Discover a calm, transparent digital showroom experience presenting refined
+        SUVs, executive sedans, and crossovers—engineered around clarity and customer
+        confidence.
+      </p>
+
+      <div class="hero-reveal mt-9 flex flex-wrap items-center gap-4">
+        <a href="#discover" class="btn-primary">
+          Explore Vehicles
+          <ArrowRight class="h-4 w-4" aria-hidden="true" />
+        </a>
+        <a href="#contact" class="btn-secondary-dark">
+          Contact Us
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom Metadata & Scroll Indicator -->
+    <div class="mt-14 flex items-end justify-between border-t border-ivory/14 pt-6 sm:mt-16">
+      <p class="font-mono text-[0.66rem] tracking-[0.16em] text-ivory/55 uppercase">
+        Digital Showroom Demonstration · Sample Inventory
+      </p>
+      <a
+        href="#discover"
+        class="inline-flex items-center gap-2.5 font-mono text-[0.66rem] tracking-[0.2em] text-ivory/72 uppercase transition-colors hover:text-gold"
+        aria-label="Scroll to vehicle discovery"
+      >
+        <span class="hidden sm:inline">Scroll</span>
+        <span class="hero-scroll-arrow inline-flex">
+          <ArrowDown class="h-4 w-4 text-gold" aria-hidden="true" />
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-media {
+    transform: scale(1.04);
+    animation: heroSlowZoom 18s var(--ease-luxury) forwards;
+  }
+
+  .hero-cursor {
+    animation: heroBlink 0.9s step-end infinite;
+  }
+
+  .hero-scroll-arrow {
+    animation: heroScrollPulse 2.4s var(--ease-standard) infinite;
+  }
+
+  @keyframes heroSlowZoom {
+    from { transform: scale(1.08); }
+    to { transform: scale(1); }
+  }
+
+  @keyframes heroBlink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+
+  @keyframes heroScrollPulse {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(4px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-media {
+      transform: scale(1);
+      animation: none;
+    }
+    .hero-cursor,
+    .hero-scroll-arrow {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+
+  const PHRASES = [
+    'Find your perfect drive.',
+    'Discover quality vehicles.',
+    'Drive with confidence.',
+    'Your next car starts here.',
+  ];
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const target = document.getElementById('hero-typewriter');
+
+  // Subtle editorial entrance using GSAP (respects reduced motion)
+  if (!prefersReducedMotion) {
+    gsap.from('.hero-reveal', {
+      y: 22,
+      opacity: 0,
+      duration: 0.85,
+      stagger: 0.1,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity',
+    });
+  }
+
+  // Character-by-character typewriter loop
+  if (target && !prefersReducedMotion) {
+    let phraseIndex = 0;
+    let charIndex = PHRASES[0].length;
+    let isDeleting = false;
+
+    const TYPE_SPEED = 58;
+    const DELETE_SPEED = 32;
+    const HOLD_FULL_MS = 2100;
+    const HOLD_EMPTY_MS = 380;
+
+    function step() {
+      if (!target) return;
+      const current = PHRASES[phraseIndex];
+
+      if (!isDeleting) {
+        charIndex += 1;
+        target.textContent = current.slice(0, charIndex);
+        if (charIndex >= current.length) {
+          isDeleting = true;
+          window.setTimeout(step, HOLD_FULL_MS);
+          return;
+        }
+        window.setTimeout(step, TYPE_SPEED);
+      } else {
+        charIndex -= 1;
+        target.textContent = current.slice(0, charIndex);
+        if (charIndex <= 0) {
+          isDeleting = false;
+          phraseIndex = (phraseIndex + 1) % PHRASES.length;
+          window.setTimeout(step, HOLD_EMPTY_MS);
+          return;
+        }
+        window.setTimeout(step, DELETE_SPEED);
+      }
+    }
+
+    // Start deleting after holding the initial phrase
+    window.setTimeout(() => {
+      isDeleting = true;
+      step();
+    }, HOLD_FULL_MS);
+  }
+</script>

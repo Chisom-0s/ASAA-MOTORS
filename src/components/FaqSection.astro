@@ -1,0 +1,55 @@
+---
+import { Plus } from '@lucide/astro';
+import { FAQ_ITEMS } from '@data/site-content';
+---
+
+<section id="faq" class="asaa-section border-b border-hairline bg-alabaster">
+  <div class="asaa-container">
+    <div class="grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <div class="flex items-center gap-3">
+          <span class="asaa-rule-gold" aria-hidden="true"></span>
+          <p class="asaa-eyebrow text-gold-ink">Common Questions</p>
+        </div>
+        <h2 class="mt-4 text-[length:var(--text-display-md)] leading-[1.15] text-navy">
+          Frequently Asked Questions
+        </h2>
+        <p class="mt-5 text-sm leading-relaxed text-slate">
+          Straightforward answers regarding this demonstration showroom, enquiries,
+          specifications, and future launch readiness.
+        </p>
+      </div>
+
+      <div class="lg:col-span-8">
+        <div class="divide-y divide-hairline border-y border-hairline">
+          {
+            FAQ_ITEMS.map((item, idx) => (
+              <details class="faq-item group" open={idx === 0}>
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-left">
+                  <span class="font-display text-xl text-navy transition-colors group-hover:text-gold-ink sm:text-[1.35rem]">
+                    {item.question}
+                  </span>
+                  <span
+                    class="inline-flex h-8 w-8 shrink-0 items-center justify-center border border-hairline text-navy transition-transform duration-300 group-open:rotate-45 group-open:border-gold-ink group-open:text-gold-ink"
+                    aria-hidden="true"
+                  >
+                    <Plus class="h-4 w-4" />
+                  </span>
+                </summary>
+                <div class="pb-6 pr-10 text-sm leading-relaxed text-slate sm:text-[0.95rem]">
+                  {item.answer}
+                </div>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+</style>

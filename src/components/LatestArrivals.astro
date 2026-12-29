@@ -1,0 +1,169 @@
+---
+import { ArrowLeft, ArrowRight, ArrowUpRight } from '@lucide/astro';
+import { LATEST_ARRIVALS } from '@data/demo-vehicles';
+import { formatCurrency, formatMileage } from '@utils/format';
+import 'swiper/css';
+---
+
+<section id="latest-arrivals" class="asaa-section overflow-hidden bg-navy text-ivory">
+  <div class="asaa-container">
+    <!-- Distinct Dark Gallery Header with Carousel Controls -->
+    <div class="flex flex-col justify-between gap-6 border-b border-ivory/14 pb-8 sm:flex-row sm:items-end">
+      <div>
+        <div class="flex items-center gap-3">
+          <span class="asaa-rule-gold" aria-hidden="true"></span>
+          <p class="asaa-eyebrow text-gold">Recent Additions</p>
+        </div>
+        <h2 class="mt-4 text-[length:var(--text-display-md)] text-ivory">
+          Latest Arrivals
+        </h2>
+      </div>
+
+      <div class="flex items-center gap-5">
+        <span
+          id="arrivals-counter"
+          class="font-mono text-xs tracking-[0.18em] text-ivory/70 tabular-nums"
+        >
+          01 / 0{LATEST_ARRIVALS.length}
+        </span>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="arrivals-prev"
+            aria-label="Previous arrival"
+            class="inline-flex h-11 w-11 items-center justify-center border border-ivory/22 text-ivory transition-colors hover:border-gold hover:text-gold disabled:opacity-35"
+          >
+            <ArrowLeft class="h-4 w-4" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            id="arrivals-next"
+            aria-label="Next arrival"
+            class="inline-flex h-11 w-11 items-center justify-center border border-ivory/22 text-ivory transition-colors hover:border-gold hover:text-gold disabled:opacity-35"
+          >
+            <ArrowRight class="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Swiper Carousel (Distinct Horizontal Filmstrip Composition) -->
+    <div class="swiper arrivals-swiper mt-10">
+      <div class="swiper-wrapper">
+        {
+          LATEST_ARRIVALS.map((vehicle) => (
+            <div class="swiper-slide h-auto">
+              <article class="group flex h-full flex-col border border-ivory/12 bg-navy-deep transition-colors duration-300 hover:border-gold/55">
+                <div class="relative aspect-[16/10] overflow-hidden bg-charcoal">
+                  <img
+                    src={vehicle.images[0].src}
+                    alt={vehicle.images[0].alt}
+                    width={vehicle.images[0].width}
+                    height={vehicle.images[0].height}
+                    loading="lazy"
+                    class="h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-luxury)] group-hover:scale-105"
+                  />
+                  <span
+                    class:list={[
+                      'absolute top-3 right-3 px-2.5 py-1 font-mono text-[0.6rem] tracking-[0.14em] uppercase',
+                      vehicle.availability === 'Available'
+                        ? 'bg-gold text-navy-deep'
+                        : 'bg-charcoal/90 text-ivory',
+                    ]}
+                  >
+                    {vehicle.availability}
+                  </span>
+                </div>
+
+                <div class="flex flex-1 flex-col justify-between p-6">
+                  <div>
+                    <p class="font-mono text-[0.64rem] tracking-[0.14em] text-gold/85 uppercase">
+                      {vehicle.year} · {vehicle.condition}
+                    </p>
+                    <h3 class="mt-2 font-display text-2xl text-ivory">
+                      {vehicle.make} {vehicle.model}
+                    </h3>
+                    <p class="mt-3 font-sans text-xl font-bold text-ivory tabular-nums">
+                      {formatCurrency(vehicle.price, vehicle.currency)}
+                    </p>
+                  </div>
+
+                  <div class="mt-6 flex items-center justify-between gap-4 border-t border-ivory/12 pt-4">
+                    <span class="font-mono text-[0.68rem] text-ivory/65">
+                      {vehicle.specs.transmission} · {formatMileage(vehicle.specs.mileageKm)}
+                    </span>
+                    <button
+                      type="button"
+                      data-quick-view={vehicle.id}
+                      class="inline-flex shrink-0 items-center gap-1 font-mono text-[0.68rem] font-medium tracking-[0.14em] text-gold uppercase transition-opacity hover:opacity-80"
+                    >
+                      Details
+                      <ArrowUpRight class="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <p class="mt-6 font-mono text-[0.64rem] tracking-[0.14em] text-ivory/45 uppercase">
+      Swipe or use arrows to browse sample arrivals · Demonstration Inventory
+    </p>
+  </div>
+</section>
+
+<script>
+  import Swiper from 'swiper';
+  import { Navigation } from 'swiper/modules';
+
+  const el = document.querySelector('.arrivals-swiper');
+  const counterEl = document.getElementById('arrivals-counter');
+
+  if (el instanceof HTMLElement) {
+    const total = el.querySelectorAll('.swiper-slide').length;
+
+    const swiper = new Swiper(el, {
+      modules: [Navigation],
+      slidesPerView: 1.08,
+      spaceBetween: 20,
+      grabCursor: true,
+      watchOverflow: true,
+      navigation: {
+        prevEl: '#arrivals-prev',
+        nextEl: '#arrivals-next',
+      },
+      breakpoints: {
+        640: {
+          slidesPerView: 1.6,
+          spaceBetween: 22,
+        },
+        1024: {
+          slidesPerView: 2.35,
+          spaceBetween: 24,
+        },
+        1280: {
+          slidesPerView: 2.8,
+          spaceBetween: 26,
+        },
+      },
+      on: {
+        slideChange(instance) {
+          if (counterEl) {
+            const current = String(instance.activeIndex + 1).padStart(2, '0');
+            const totalStr = String(total).padStart(2, '0');
+            counterEl.textContent = `${current} / ${totalStr}`;
+          }
+        },
+      },
+    });
+
+    // Ensure accurate initial state
+    if (counterEl) {
+      const current = String(swiper.activeIndex + 1).padStart(2, '0');
+      counterEl.textContent = `${current} / ${String(total).padStart(2, '0')}`;
+    }
+  }
+</script>
