@@ -4,11 +4,17 @@ import tailwindcss from '@tailwindcss/vite';
 
 /**
  * ASAA MOTORS — Astro Configuration
- * Phase 1: Static frontend foundation targeting Cloudflare Pages deployment.
- * Replace `site` with the production domain before Phase 4/5 SEO finalization.
+ * Static output tailored for Cloudflare Pages deployment.
+ * Set `SITE_URL` in Cloudflare Pages environment variables (e.g. https://asaamotors.com)
+ * to automatically update canonical links, Open Graph URLs, sitemap.xml, and robots.txt.
  */
+const runtimeEnv = /** @type {{ process?: { env?: Record<string, string | undefined> } }} */ (
+  globalThis
+).process?.env;
+const siteUrl = runtimeEnv?.SITE_URL || 'https://asaamotors.example';
+
 export default defineConfig({
-  site: 'https://asaamotors.example',
+  site: siteUrl,
   output: 'static',
   trailingSlash: 'ignore',
   build: {

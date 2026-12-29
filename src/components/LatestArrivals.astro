@@ -24,7 +24,7 @@ import 'swiper/css';
           id="arrivals-counter"
           class="font-mono text-xs tracking-[0.18em] text-ivory/70 tabular-nums"
         >
-          01 / 0{LATEST_ARRIVALS.length}
+          01 / {String(LATEST_ARRIVALS.length).padStart(2, '0')}
         </span>
         <div class="flex items-center gap-2">
           <button
